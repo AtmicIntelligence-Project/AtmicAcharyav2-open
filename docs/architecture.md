@@ -254,7 +254,7 @@ sequenceDiagram
 
     B->>N: GET / (static build)
     N-->>B: index.html, hashed JS/CSS
-    B->>N: POST /auth/session (one click; Turnstile token)
+    B->>N: POST /auth/session (one click, Turnstile token)
     N->>A: forwarded (rate limited, 6/min per IP)
     A->>A: bot check (visitor IP NOT forwarded to Cloudflare)
     A->>D: insert users row (random id + created_at only), insert session row
@@ -281,7 +281,7 @@ sequenceDiagram
     B->>N: POST /auth/logout {logout_token = JWT, reason}
     A->>D: store SHA-256 of token + logout timestamp
     A->>D: unlink_session: conversations.session_id / user_id → NULL
-    Note over A,D: sessions with no logout are stamped server_idle and unlinked by a 60 s sweep;<br/>once a day, rows past 180 days are deleted (purge_old_data)
+    Note over A,D: sessions with no logout are stamped server_idle and unlinked by a 60 s sweep,<br/>once a day, rows past 180 days are deleted (purge_old_data)
 ```
 
 
