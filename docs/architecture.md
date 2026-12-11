@@ -1,9 +1,6 @@
 # Architecture diagrams
 
-
-All diagrams are [Mermaid](https://mermaid.js.org/) and render on GitHub, GitLab, VS Code (Mermaid extension) and mermaid.live.
-Numbers (weights, limits, timings, counts) are the values in `backend/config.py`, the data files and the code
-as of November 2026.
+Mermaid diagrams (render on GitHub, VS Code, mermaid.live). Values are those in `backend/config.py` and the code.
 
 ## 1. Data, retrieval and query flow
 
@@ -50,25 +47,16 @@ flowchart LR
     BK --> BIAS
     BK --> BLIND
 ```
-
-**Keyword tiers** (`build_keywords.py`, `keywords.py`):
-
-| Tier | What | Examples |
-|---|---|---|
-| 1 specific | who's-who people, family, saints, animals, deities, events; years; practices and concepts in under 3% of Layer-2 chunks | Suri Nagamma, Cow Lakshmi, 1949, Golden Jubilee, pranayama, OM |
-| 2 works and places | Bhagavan's compositions and source books, Ashram buildings, caves, temples | Upadesa Undiyar (= Upadesa Saram), Guru Vachaka Kovai, Old Hall, Skandasramam |
-| 3 general | core teaching words and concepts in 3% or more of chunks | who am i, self, mind, heart, guru, ego |
-| 4 other | proper nouns and non-English words found in the chunks (4+ letters, not English, in 3 records to 1% of them), events, full dates | Brunton, sphurana, Ramana Jayanti, 1896-09-01 |
-| references | Talk N, Letter N, a work's verse or question, a full date | Talk 169, Letter 154, Upadesa Undiyar v5, Nan Yar q10, 1945-11-24 |
-
-Aliases share one keyword (Pathala Lingam = Patalalingam; "Who am I?" with a number = Nan Yar). Talks, Letters
-and Day by Day are **books**: they scope a pinned reference but never filter the base.
+**Keyword tiers** (`build_keywords.py`, `keywords.py`): 1 specific (people, deities, events, years, rare terms);
+2 works and places; 3 general teaching words; 4 other proper nouns and non-English words; plus references
+(`Talk 169`, `Upadesa Undiyar v5`, full dates). Aliases share one keyword. Talks, Letters and Day by Day are
+**books**: they scope a pinned reference but never filter the base.
 
 ### 1b. Retrieval
 
-Two layers. **Layer 1** finds quotes: only the direct words of Bhagavan or Muruganar (shown to the user).
-**Layer 2** finds context passages (fed only to the model). Turn 1 uses the question; on a follow-up Claude Haiku
-reads the earlier questions and answers and rewrites the question to stand alone (below).
+**Layer 1** finds quotes (shown to the user); **Layer 2** finds context passages (fed only to the model).
+Both: gazetteer aliases, keyword filter, Nandi + BM25 hybrid (RRF), AtmicReRanker cross-encoder.
+On a follow-up Claude Haiku rewrites the question to stand alone from the earlier turns.
 
 ```mermaid
 flowchart TD
@@ -118,122 +106,28 @@ flowchart TD
     LV --> PIN
 ```
 
-**His own words, always.** One context slot is reserved for Bhagavan's own words (1 of 4 on a first question,
-on a follow-up with Claude, 1 of the 3 passages): the best-reranked bhagavan-flagged passage. For teaching and every other
-non-factual question it is mandatory. For a factual question (`postprocess.is_factual`: who / when / where /
-which), it is kept only when his words rank at least as well as the passage they would displace, since a birth
-date or a school lives in a biography. A pinned reference keeps the lead; the slot follows it unless a pinned
-passage is already his words.
-
-**Key source books (Layer 2 only).** The cross-encoder scores 20 candidates (10 anchor-biased + 10 anchor-blind;
-it runs in the app process), plus up to 3 reserved from the gazetteer-expanded query. Passages of the key books get a bonus of `chunk_book_boost` (0.03) on their rerank score when
-ordering: for a teaching question Talks with Sri Ramana Maharshi, Day by Day with Bhagavan and The Teachings of
-Ramana Maharshi in His Own Words; for a factual one Self-Realisation and Sri Ramana Leela (matched on the chunk
-header). `rerank_score` stays the cross-encoder's (it is logged and averaged for reliability); the order uses
-`score` = rerank + bonus. A bonus cannot lift a passage the cross-encoder scores far lower (Talk 22 on diet,
-0.5, against editorials at 0.9), so there is also a **book slot**: when none of the chosen passages is from those
-books, the best one scoring at least `chunk_book_slot_min` (0.5) takes the weakest place. Below the floor
-nothing changes, so a passing mention ("Nagamma's brother" in Day by Day) never displaces a fact.
-
-**Vedanta terms.** The keyword lexicon also takes the glossaries of The Collected Works of Ramana Maharshi and of
-Ramana Maharshi and the Path of Self-Knowledge (`utils/scripts/glossary_terms.txt`; alternate spellings on one
-line). Concept terms match their sh / s spellings and joined forms, so "manonasha", "mano-nasa" and "manonasa"
-are one keyword; "seeker" = sadhaka / sadhak, and vegetarian / meat eating / sattvic food = diet.
-
-**Life events, years and names.** Three more sources feed the keywords:
-- `utils/scripts/life_event_phrases.txt`: events of Bhagavan's life, each with the names a question uses and the
-  phrases the books describe it with ("farewell note" = "in search of my Father"; "leaving home" = "class on
-  electricity"), from the Layer-2 chunks of Self-Realisation, Sri Ramana Leela, Osborne's Path of Self-Knowledge
-  and Letters. `add_gazetteer_terms.py` writes them to the `events` list of `gazetteer.json`, so a question naming
-  the event also gets the books' phrases in its BM25 query. Events are not names: the reranker's "Also called" line
-  (`expansion.groups_in`) shows only the name `groups`, never an event's phrase list. Questions are matched after
-  `resolve_he` ("his" -> "Bhagavan's"; after "his brother", "he" is the brother). His ancestors (the family curse)
-  and his brothers are events too.
-- Every year from 1879 to 1950 is a keyword of its own (also there), tied to no event: "What happened in 1924?"
-  keeps every passage naming 1924. Full dates are keywords already (`keywords.dates`).
-- `utils/scripts/named_entities.txt`: deities (with those of the Arunachala Puranam), sages and saints in the books
-  and referred to by Bhagavan, devotees and visitors (Letters, Sri Ramana Leela, Self-Realisation, Talks, Day by
-  Day), places of Tiruvannamalai (tirthams, Ashta Lingams, gopurams) and other kshetras, one line of spellings
-  each, and the animals, birds and trees he cared for. Relatives are also named by relation ("Bhagavan's father"
-  = Sundaram Iyer), and every "Bhagavan's ..." keyword also under his other names, as the biographies write them
-  ("Sri Ramana's brothers", "the Maharshi's younger brother", "the brothers of Ramana Maharshi"; `HIS_NAMES`).
-  `build_keywords.py` reads it directly: keywords only, never added to a BM25 query. A bare name
-  shared by two entities is left out (Gautama, Ganapati, Lakshmi, Meru). Its `@ group: members` lines give a chunk
-  whose text names a member the group's keyword too (not its header, which names the book's author on every chunk):
-  Bhagavan's brothers, Bhagavan's family, animals, birds, trees; western devotees, Indian devotees (Tamil, Telugu,
-  North Indian, others), women devotees, Bhagavan's attendants, authors and biographers, sages and saints; deities,
-  kshetras, Tiruvannamalai temples and tirthams, Ashram buildings; Bhagavan's life events. A member can be in several
-  groups (Arthur Osborne: western devotees, authors and biographers); groups nest (Indian devotees holds Tamil
-  devotees). Arunachala is in none (named everywhere). The groups and their members are also written to
-  `keywords.json` (`groups`) for `keywords.related`. Membership is drawn from the books and who's-who; for review.
-
-**Questions asking several things.** `sub_requests` splits "When was he born, and who were his parents?" at "?",
-";" and ", and <question word>" (parts of 3+ words; at most `chunk_sub_requests_max` = 3). Each part is retrieved
-and reranked on its own, and its best passage gets a place among the final passages when it is not already
-there, so the model sees an answer to every part.
-
-**Query plan (Claude Haiku, `query_plan.py`).** Before the keyword filter, with Claude as the answer model, Haiku
-reads the question (and the last two) and returns JSON: up to 8 `keywords` the question is about, by the names the
-books use, and `requests`, empty unless the question asks clearly different things (then 2 or 3, each complete and
-searchable on its own, never the question itself). `retrieve_v2` appends the keywords to the keyword text, so Layer 1
-and Layer 2 are both filtered with them (the lexicon maps a name or alias to its canonical keyword; the filter keeps
-passages carrying any of the keys, so extra keywords widen the match and never narrow it). The pinned references
-still come from the question's own text. The requests replace the rule-based `sub_requests` split above: each is
-retrieved on its own (no anchor, its own keywords) and reranked against itself, and its best passage gets a place
-among the final passages. At most `query_plan_max_requests` = 3. No plan (`LLM_PROVIDER=hf`, no key, an error, a
-`query_plan_timeout_s` = 4 s timeout, an unreadable reply, `QUERY_PLAN=false`): the lexicon match and `sub_requests`.
-The call adds about a second before retrieval; the plan is logged (`query plan: {...}`).
-
-**Embeddings.** EmbeddingNandi-450M (FrontiersMind, Apache-2.0, 1024-dim, mean pooling, L2-normalised) replaced
-AtmicEmbeddingv3: queries use `encode_query` and passages `encode_document` (the model's own task prompts), texts
-cut at 512 tokens. Its vectors are stored in `layer2_biased.jsonl` / `layer2_blind.jsonl` (`embedding`) and
-`data_cache/citation_v3_vecs.npy`; `utils/scripts/reembed_layer2.py` and `build_citation_v3_vecs.py` write them,
-`check_embeddings.py` verifies them against the model, and `reembed_cache.py` refreshes the cached conversations'
-question vectors. The remote code is pinned (`embedding_revision`). The AtmicReRanker is unchanged; AtmicQuoterv3 (Layer 1's stored `embedding`, 384-dim) is no longer used at runtime. The Layer-2 vectors and `citation_v3_vecs.npy` always come from the same model and revision.
-
-**Factual tests grade facts.** R4 / R12 (factual and life questions) are graded on whether the expected fact
-reaches the model: `utils/tests/r4_r12_facts.jsonl` holds each question's expected answer and the patterns that
-must all appear in the final passages' header + text (`eval_retrieval_prod.py`, gold type `facts`).
-
-**Removed: all 4,066 `RAG_gold_v2` passages** (curated answers to single questions, not book text); the previous
-file is `layer2_biased.jsonl.pre_gold_removal`. The 1,123 headerless `RAG_factual_v2` passages are headed "Fact
-sheet extracted from approved books" (the name on the source chips); the previous file is
-`layer2_blind.jsonl.pre_factual_rename`.
-
-**Earlier removed: 124 curated answers headed "The Mountain Path (editorial)".** They were `RAG_gold_v2` answers written
-for single questions (visitor and reviewer questions such as "Can I eat Beef?" or "…Is this information
-correct?"), mislabelled with the journal's name by `add_v2_headers.py` (their source record's `source_pdf`) and
-flagged as Bhagavan's words. Written for near-identical questions, they outranked the books (0.9 against 0.5 for
-Talk 22) and took the Bhagavan slot. Their ids are in `data_cache/removed_mountain_path_ids.json`; the previous
-file is `layer2_biased.jsonl.pre_mountain_path_removal`.
-
-**Follow-ups with Claude.** On every follow-up Haiku (the query plan call) is given the last `ledger_max_turns`
-questions and their answers (each clipped to 600 characters) and returns a stand-alone `query`: pronouns and "that"
-resolved, the topic named. That query is what Layer 1 and Layer 2 rank against; with no plan the ranking text is the
-earlier questions plus this one (above). The keyword text keeps the earlier topic when the follow-up names nothing
-specific. There is no separate retrieval for the current question and none from the earlier answers (both removed):
-a follow-up retrieves like a first question, then takes 3 passages and the ledger, which goes into Claude's prompt
-but is not shown in the source panel.
-
-**Gazetteer step and expanded-query comparisons.** Before the keyword filter, `expansion.aliases` appends every
-name of every gazetteer group or event the text mentions (whole, in order), so the filter sees each alias ("Nan Yar"
-brings "Who Am I", "Self-Enquiry"). Pinned references still use the question's own text. When the gazetteer knows
-a name in the question, `expansion.alias_query` builds "question (also called: ...)", capped at 300 characters, and
-it is searched too: in Layer 1 and in Layer 2 the best `expanded_reserve` = 3 candidates not already in the pool
-reach the cross-encoder, scored against the expanded query, and compete with the rest. No gazetteer name: no
-extra search and no extra cross-encoder call.
-
-**No repeats.** Before the passages go to the model, `select_final` skips any that repeats one already chosen
-(`near_duplicate`: 60% of the shorter text's word triples in the other: a chunk of another, the same story in two
-books, the same quote in both pools) and takes the next best, so the model gets distinct passages.
-
-**Base, not a boost.** When a question names something, each stage scores only the chunks carrying it (no
-filling from the rest); a pool with none of them is used whole. A question with no keywords searches the whole
-corpus by meaning. Gazetteer aliases also expand the BM25 query.
-
-**The cross-encoder's view.** AtmicReRanker scores each chunk as its book / narrator header, the who's-who names
-it mentions (`Names:`), the gazetteer variants of names in it (`Also called:`), then the text. The model sees the
-text with its header, attribution and who's-who lines (`prompt_builder`).
+- **Base, not a boost.** When a question names something, each stage scores only the chunks carrying it; a pool
+  with none is used whole. No keywords: the whole corpus is searched by meaning.
+- **Gazetteer step.** `expansion.aliases` appends every alias of a gazetteer group the text mentions before the
+  keyword filter. `expansion.alias_query` ("question (also called: ...)", 300 characters) is also searched; the best
+  `expanded_reserve` = 3 new candidates per layer reach the cross-encoder, scored against it.
+- **Cross-encoder.** Scores 10 anchor-biased + 10 anchor-blind candidates (Layer 2) or the Layer-1 pool, each as
+  header, `Names:`, `Also called:`, then text.
+- **His own words.** One of 4 context slots is the best-reranked Bhagavan passage. For a factual question
+  (`postprocess.is_factual`) it is kept only if it ranks at least as well as the passage it displaces.
+- **Key books.** They get a `chunk_book_boost` (0.03) on ordering (`rerank_score` is unchanged), and a **book slot**
+  takes the weakest place if none is from them and one scores at least `chunk_book_slot_min` (0.5).
+- **No repeats.** `select_final` skips a passage sharing 60% of its word triples with one already chosen.
+- **Query plan** (`query_plan.py`, Claude Haiku, 4 s timeout). Returns up to 8 `keywords`, up to 3 `requests` when
+  the question asks different things (each retrieved and reranked on its own; its best passage gets a place), and on
+  a follow-up a stand-alone `query` built from the last `ledger_max_turns` turns. No plan: the lexicon match and the
+  rule-based `sub_requests` split.
+- **Follow-ups.** Retrieve like a first question on the stand-alone query, then take 3 passages plus the ledger
+  (prompt only, not shown in the source panel).
+- **Embeddings.** EmbeddingNandi-450M (1024-dim, pinned `embedding_revision`) in `layer2_*.jsonl` and
+  `data_cache/citation_v3_vecs.npy`; written by `reembed_layer2.py` / `build_citation_v3_vecs.py`, checked by
+  `check_embeddings.py`.
+- **Factual tests** grade whether the expected fact reaches the model (`utils/tests/r4_r12_facts.jsonl`).
 
 ### 1c. Query flow
 
@@ -283,34 +177,22 @@ flowchart TD
     A1 --> A2 --> A3 --> A4 --> A5 --> A6 --> A7 --> A8 --> A9
 ```
 
-**Chunk headers.** Each Layer-2 chunk carries its book / chapter / narrator line; composition chunks get an
-attribution line ("by Sri Adi Sankaracharya; translated into Tamil verse by Sri Ramana Maharshi"), and chunks
-naming Bhagavan's relatives or early devotees a who's-who line. The source chips show the plain header.
+**Chunk headers.** Layer-2 chunks carry a book / chapter / narrator line, composition chunks an attribution line,
+and chunks naming relatives or early devotees a who's-who line.
 
-**Corpus scripts** (re-run after rebuilding the corpus; each replaces its own rows): `split_layer2_pools.py`,
-`add_layer2_headers.py`, `add_v2_headers.py`, `add_layer1_facts.py`, `add_ashram_points.py` /
-`add_ashram_today.py`, `add_factual_summaries.py`, `import_gazetteer_xlsx.py`, `add_layer1_questions.py`,
-`build_citation_v3_vecs.py`, `clean_layer1.py`, then **`build_keywords.py` last** (it reads the final texts).
-Retrieval checks against the real models: `utils/tests/eval_retrieval_prod.py` (production pipeline, model
-stubbed) and `utils/tests/eval_feedback.py`.
+**Corpus scripts** (re-run after rebuilding the corpus): `split_layer2_pools.py`, `add_layer2_headers.py`,
+`add_v2_headers.py`, `add_layer1_facts.py`, `add_ashram_points.py` / `add_ashram_today.py`,
+`add_factual_summaries.py`, `import_gazetteer_xlsx.py`, `add_layer1_questions.py`, `build_citation_v3_vecs.py`,
+`clean_layer1.py`, then `build_keywords.py` last. Checks: `utils/tests/eval_retrieval_prod.py`, `eval_feedback.py`.
 
-**Source authority.** One order of authority governs the corpus, its curated files and the answers:
+**Source authority.** Bhagavan's own words first, then Muruganar and Arthur Osborne, then other devotees,
+biographers and editors; where accounts differ, his is the entry. Claude's prompt leads with the highest source among
+the passages. Curated files (`glossary.py`, `gazetteer.json`, `whos_who.json`, `factual_summaries.json`) follow the
+same order and name the source when it is not Bhagavan.
 
-| Subject | Primary | Then | Then |
-|---|---|---|---|
-| Vedantic terms and the teaching | Bhagavan's own words (his compositions; his replies in Talks, Day by Day, Letters, Gospel and the like) | Muruganar, Arthur Osborne | other devotees, biographers, editors |
-| Bhagavan's life, experiences, events, everything about him | what Bhagavan himself said | Muruganar, Arthur Osborne | other reminiscences and biographies |
-| Arunachala, Hindu gods and goddesses | Bhagavan | others | |
-
-- **Answers:** Claude's prompt (`CLAUDE_SYSTEM_PROMPT`) leads with the highest source among the passages and gives
-  a lower one only as that writer's account, never over Bhagavan's own words.
-- **Curated files** (`glossary.py` definitions, `gazetteer.json`, `whos_who.json`, `factual_summaries.json`,
-  prompt attribution lines): write each entry from the highest source that covers it, and name the source
-  when it is not Bhagavan (`sources` in a factual summary). Where Bhagavan's own account differs from a
-  biographer's (a date, a place, how something happened), his account is the entry; the other is at most a note.
-  A definition taken from a general dictionary or from memory, not from these sources, should be replaced.
-
-**Answer cache review.** `/understood` stores the conversation as `pending`; nothing is served from cache until a reviewer approves it with `utils/scripts/review_cache.py` (`list`, `approve`, `reject` by session-id prefix). Rejected rows stay as training data but are never served. If the same session is understood again with changed turns it goes back to `pending`. `init_db` adds the `status` column to older databases, with every existing row `pending`.
+**Answer cache review.** `/understood` stores a conversation as `pending`; nothing is served from cache until a
+reviewer approves it (`utils/scripts/review_cache.py`: `list`, `approve`, `reject`). Changed turns reset it to
+`pending`.
 
 ## 3. Frontend flow
 
@@ -402,27 +284,24 @@ sequenceDiagram
     Note over A,D: sessions with no logout are stamped server_idle and unlinked by a 60 s sweep;<br/>once a day, rows past 180 days are deleted (purge_old_data)
 ```
 
+
 ## 5. Model usage
 
-**Claude (`LLM_PROVIDER=claude`, the default).** `llm.ClaudeLLM` sends `build_claude_prompt`'s system prompt and
-user message to `CLAUDE_MODEL` (default `claude-haiku-5-5`, effort `low`, up to 8,000 tokens including
-thinking). The SDK retries connection errors, 429 and 5xx twice; after that the pipeline returns its "please try
-again" message (`ModelLoadingError`), and a refusal returns the fallback answer. About 1,500 input and 200-400
-output tokens per answer: roughly $0.0004 on Haiku 5.5. Nothing to warm up.
+**Claude (`LLM_PROVIDER=claude`, default).** `llm.ClaudeLLM` sends the system prompt and user message to
+`CLAUDE_MODEL` (default `claude-haiku-5-5`, effort `low`, up to 8,000 tokens). The SDK retries connection errors,
+429 and 5xx twice; then the pipeline returns its "please try again" message. About $0.0004 per answer.
 
-**Local model (`LLM_PROVIDER=hf`).** AtmicIntelv2 (Phi-3 mini) runs in the app process on CPU or Apple MPS,
-prompted by `build_phi3_prompt`. The cross-encoder (AtmicReRanker) is scored in the app process too.
+**Local model (`LLM_PROVIDER=hf`).** AtmicIntelv2 (Phi-3 mini) on CPU or Apple MPS, for development. The
+cross-encoder runs in the app process.
 
-Only generation is queued (`asyncio.Semaphore`, `GEN_MAX_INFLIGHT`, `GEN_MAX_WAITING`, `GEN_QUEUE_TIMEOUT_S`): cache
-hits and glossary answers return before this step, and a full waiting room returns a friendly "busy, try again"
-answer. Scaling notes are in `capacity.md`.
+Only generation is queued (`GEN_MAX_INFLIGHT`, `GEN_MAX_WAITING`, `GEN_QUEUE_TIMEOUT_S`); cache hits and glossary
+answers bypass it. See `capacity.md`.
 
 ## 6. Database
 
-SQLite in WAL mode (`DB_PATH`), created fresh by `init_db`, which also anonymises a database
-from the account era in place (see `_migrate_anonymous`). Nothing here identifies a person:
-`users` holds a random per-visit id and nothing else, and the dashed links below are cut by
-`unlink_session()` when the visit ends. Every field and its retention: **[privacy.md](privacy.md)**.
+SQLite in WAL mode (`DB_PATH`), created by `init_db`. Nothing identifies a person: `users` holds a random
+per-visit id, and the dashed links are cut by `unlink_session()` when the visit ends. Fields and retention:
+[privacy.md](privacy.md).
 
 ```mermaid
 erDiagram
@@ -542,16 +421,3 @@ erDiagram
         text published_at "stamped by publish_review.py"
     }
 ```
-
-Gone with the accounts: `LOGIN_FAILURES`, `PASSWORD_RESETS` and `SAVED_CHATS`. `init_db` drops
-them from an existing database.
-
-**What the November 2026 changes write** (no schema change; same tables and columns):
-
-- `RETRIEVALS`: with Claude, up to 4 Layer-2 rows on a first question, or 4 + the ledger (rank 5) on a follow-up;
-  there only the ledger has `multi_turn_flag = 1`, so the rank-3 CHECK still holds. A pinned reference leads
-  at rank 1 with `bhagavan_flag = 0`.
-- `PIPELINE_TIMINGS`: a `smalltalk` stage for greetings (which write no conversation, retrieval or usage row);
-  the `build_prompt` payload carries `llm`.
-- `CONVERSATIONS` / `CACHED_CONVERSATIONS`: unchanged. Small talk is not stored as a turn. The book cache
-  (`data/book_cache.json`, a file) can answer a first question before the conversation cache is read.
