@@ -1,0 +1,760 @@
+/* ── Header ────────────────────────────────────────────────────── */
+/* 100dvh (dynamic viewport height) tracks the real visible area as Safari's
+   toolbar shows/hides on iPhone/iPad — plain 100vh can misjudge it and clip
+   the composer below the fold. 100vh stays first as the fallback for
+   browsers that don't support dvh. */
+:host {
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh;
+  /* In landscape orientation the iPhone notch cuts into the side of the
+     screen, not just the bottom — inset the whole shell so side-panel
+     content isn't clipped by it when the phone is rotated. */
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.chat-header {
+  height: var(--header-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.header-logo-img { height: 32px; width: 32px; object-fit: contain; }
+.header-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+
+.turn-counter { display: flex; align-items: center; gap: 10px; }
+.turn-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); }
+.turn-dots { display: flex; gap: 6px; }
+.turn-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.turn-dot.active { background: var(--brand-primary-light); }
+.turn-dot.used { background: var(--green); }
+.turn-number { font-size: 0.82rem; font-weight: 600; color: var(--ink-light); font-variant-numeric: tabular-nums; }
+
+
+/* ── Disabled state — while the SLM is contemplating or the turn-limit reset
+   is in flight, every button outside the active request is disabled via
+   [disabled]="busy" in the template. */
+.tool-btn:disabled,
+.view-tab:disabled,
+.btn-sources-toggle:disabled,
+.btn-understood:disabled {
+  opacity: 0.45; cursor: not-allowed; pointer-events: none;
+}
+
+
+/* ── Three-Panel Grid ──────────────────────────────────────────── */
+/* Tools on the left, the active view (Chat or Published) in the middle, Help on
+   the right when it is open. */
+.chat-layout {
+  display: grid;
+  /* The first column follows the tool rail: --tools is swapped when it collapses. */
+  grid-template-columns: var(--tools, 190px) 1fr 240px;
+  flex: 1;
+  overflow: hidden;
+  transition: grid-template-columns 0.25s ease;
+}
+.chat-layout.tools-collapsed { --tools: 58px; }
+.chat-layout.help-collapsed { grid-template-columns: var(--tools, 190px) 1fr; }
+
+/* ── Panels ────────────────────────────────────────────────────── */
+.panel { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-surface); }
+.panel-hidden { display: none !important; }
+.panel-help { border-left: 1px solid var(--border-light); font-size: 0.85rem; background: #fdf8f0; }
+.panel-header { padding: 14px 16px; border-bottom: 1px solid var(--border-light); background: #f7e9d5; }
+.panel-header h3 { font-size: 0.85rem; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.panel-body { flex: 1; overflow-y: auto; padding: 8px; }
+
+/* Help panel */
+.help-section { margin-bottom: 18px; padding: 0 8px; }
+.help-section h4 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 8px; }
+.help-section ul { list-style: none; padding: 0; }
+/* Numbered, because the help text is written as steps. The custom bullet below is
+   scoped to ul so it does not sit next to an ol's number. */
+.help-section ol { list-style: decimal; padding: 0 0 0 18px; }
+.help-section li { padding: 3px 0; font-size: 0.82rem; color: var(--ink-light); line-height: 1.45; }
+.help-section ul li { position: relative; padding-left: 14px; }
+.help-section ul li::before { content: '\2022'; position: absolute; left: 0; color: var(--brand-primary-light); }
+.help-section ol li::marker { color: var(--brand-primary-light); font-weight: 600; }
+.help-section p { font-size: 0.82rem; color: var(--ink-light); line-height: 1.5; }
+.help-section a { color: var(--brand-primary-light); }
+
+/* ── History items ─────────────────────────────────────────────── */
+
+/* ── Chat Panel ────────────────────────────────────────────────── */
+.panel-chat { background: var(--bg-body); display: flex; flex-direction: column; }
+
+.history-banner {
+  padding: 8px 16px; background: var(--brand-primary-bg); border-bottom: 1px solid var(--border-light);
+  font-size: 0.82rem; color: var(--brand-primary); display: flex; align-items: center; gap: 8px;
+}
+.banner-close {
+  margin-left: auto; padding: 4px 12px; border: 1px solid var(--brand-primary-light);
+  border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--brand-primary-light);
+  font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+@media (hover: hover) { .banner-close:hover { background: var(--brand-primary-bg); } }
+
+/* ── Chat timeline — Ashram Building watermark ───────────────────── */
+/* Ashram logo watermark (source is only 554x554): `contain` keeps it whole and
+   centred; the wash layer keeps it low-contrast so text stays readable. Default
+   image-rendering (no pixelation filters). A higher-res/SVG source would let it
+   stay crisp on large screens. */
+.chat-timeline {
+  flex: 1; overflow-y: auto; padding: 24px 32px;
+  display: flex; flex-direction: column; gap: 16px;
+  background-color: var(--bg-body);
+  background-image: var(--chat-bg, url('/assets/ashram_logo.jpeg'));
+  background-repeat: no-repeat;
+  background-position: center;
+  /* Sized to the panel's WIDTH, height following the photo's own proportions, so
+     the backdrop spans the full width instead of being shrunk to fit inside. */
+  background-size: 100% auto;
+}
+
+.chat-input-area {
+  padding: 12px 32px 16px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-light);
+  /* viewport-fit=cover lets this area draw under the iPhone home-indicator — pad
+     it back out. A little more than the top now that the footer below is gone:
+     the opt-out is the last line on the page and should not hug the edge. */
+  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.client-warning {
+  background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d;
+  border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.82rem; margin-bottom: 10px;
+}
+.chat-form { display: flex; flex-direction: column; gap: 3px; }
+.input-row { display: flex; gap: 8px; align-items: flex-end; }
+.chat-textarea {
+  flex: 1; border: 1.5px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; font-size: 0.9rem; font-family: inherit; color: var(--ink);
+  background: var(--bg-surface); resize: none; min-height: 42px; max-height: 120px;
+  transition: border-color 0.2s; line-height: 1.5;
+}
+.chat-textarea:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(230, 125, 31, 0.1); }
+.chat-textarea:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-send {
+  width: 42px; height: 42px; border: none; border-radius: var(--radius);
+  background: var(--brand-primary-light); color: var(--ink-white);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: background 0.15s, transform 0.1s; flex-shrink: 0;
+}
+@media (hover: hover) { .btn-send:hover:not(:disabled) { background: var(--brand-primary); transform: translateY(-1px); } }
+.btn-send:disabled { opacity: 0.45; cursor: not-allowed; }
+/* The counter is pushed right by its own auto margin, so the note (when there is
+   one) sits on the left of the same line and the row is the height of one line. */
+.input-meta { display: flex; align-items: baseline; gap: 14px; line-height: 1.2; }
+.char-count { margin-left: auto; flex-shrink: 0; font-size: 0.72rem; color: var(--ink-muted); }
+.ai-disclaimer { margin: 0; font-size: 0.9rem; font-weight: 700; color: var(--ink-muted); text-align: center; }
+
+/* Touch devices (phone/tablet, regardless of screen size): iOS Safari
+   auto-zooms the page when a focused input's computed font-size is under
+   16px, and small icon-only buttons are hard to hit precisely with a
+   finger. Neither applies to desktop mouse users, so this is scoped to
+   `pointer: coarse` rather than a width breakpoint. */
+@media (pointer: coarse) {
+  .chat-textarea, .feedback-select, .feedback-textarea { font-size: 16px; }
+  .btn-send { width: 44px; height: 44px; }
+}
+
+/* ── Chat Bubbles ──────────────────────────────────────────────── */
+.chat-bubble {
+  max-width: 85%; padding: 14px 18px; border-radius: var(--radius-lg);
+  line-height: 1.6; font-size: 0.9rem; position: relative;
+  animation: fadeUp 0.25s ease-out;
+  /* A long unbroken token (URL, Sanskrit compound, etc.) must wrap instead
+     of overflowing — the ancestor `.panel` clips (overflow: hidden), so an
+     unwrapped token would silently hide part of the response, not scroll. */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-bubble.user {
+  background: var(--brand-primary-light); color: var(--ink-white);
+  align-self: flex-end; border-bottom-right-radius: 4px;
+}
+.chat-bubble.assistant {
+  background: var(--bg-surface); color: var(--ink);
+  align-self: flex-start; border-bottom-left-radius: 4px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);
+  /* A fixed share of the width, not max-width: the answer carries quotes, an
+     explanation, a reliability tag and source chips, and hugging the text made a
+     short answer render as a narrow sliver beside a wide question. */
+  width: 75%;
+  max-width: 75%;
+}
+.chat-bubble.assistant p { margin-bottom: 8px; }
+.chat-bubble.assistant p:last-of-type { margin-bottom: 0; }
+
+.answer-text { line-height: 1.65; }
+.answer-text p { margin: 0 0 8px; }
+.answer-text p:last-child { margin-bottom: 0; }
+.answer-text strong { font-weight: 600; }
+.answer-text em { font-style: italic; }
+.answer-text ul, .answer-text ol { margin: 4px 0 8px 20px; padding: 0; }
+.answer-text li { margin-bottom: 2px; }
+.answer-text code { background: rgba(0,0,0,0.06); padding: 1px 4px; border-radius: 3px; font-size: 0.9em; }
+.answer-text blockquote { border-left: 3px solid var(--brand-primary-light); padding-left: 12px; margin: 8px 0; opacity: 0.85; }
+
+/* ── Badges ────────────────────────────────────────────────────── */
+.response-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600; margin-top: 10px;
+}
+.badge-oos { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+
+/* ── Understood ────────────────────────────────────────────────── */
+.btn-understood {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px; background: var(--green-bg);
+  border: 1.5px solid var(--green); border-radius: 20px;
+  color: var(--green); font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; margin-top: 14px; transition: all 0.2s;
+}
+@media (hover: hover) { .btn-understood:hover {
+  background: var(--green); color: white;
+  transform: translateY(-1px); box-shadow: 0 2px 8px rgba(13,122,58,0.2);
+} }
+
+/* ── Understood modal ─────────────────────────────────────────── */
+.understood-modal-icon {
+  font-size: 2.5rem; color: var(--green); margin-bottom: 8px;
+}
+
+/* ── Logout feedback modal ────────────────────────────────────── */
+.feedback-modal { max-width: 420px; text-align: left; }
+.feedback-banner { display: block; width: 100%; height: auto; max-height: 35vh; object-fit: contain; border-radius: 8px; margin-bottom: 12px; }
+.feedback-modal h3, .feedback-modal p { text-align: center; }
+.feedback-field { margin-bottom: 16px; }
+.feedback-field label {
+  display: block; font-size: 0.78rem; font-weight: 600;
+  color: var(--ink-light); margin-bottom: 6px;
+}
+.feedback-select {
+  width: 100%; padding: 8px 10px; font-size: 0.85rem; font-family: inherit;
+  color: var(--ink); background: var(--bg-surface);
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+}
+.feedback-select:focus { outline: none; border-color: var(--border-focus); }
+.feedback-stars { display: flex; gap: 6px; font-size: 1.5rem; color: var(--brand-accent); }
+.feedback-stars i { cursor: pointer; transition: transform 0.1s; }
+@media (hover: hover) { .feedback-stars i:hover { transform: scale(1.15); } }
+.feedback-textarea {
+  width: 100%; padding: 8px 10px; font-size: 0.85rem; font-family: inherit;
+  color: var(--ink); background: var(--bg-surface); resize: vertical;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); line-height: 1.5;
+}
+.feedback-textarea:focus { outline: none; border-color: var(--border-focus); }
+
+/* ── Thinking ──────────────────────────────────────────────────── */
+.thinking-bubble {
+  background: var(--bg-surface); border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm); padding: 14px 18px;
+  border-radius: var(--radius-lg); border-bottom-left-radius: 4px;
+  display: flex; align-items: center; gap: 8px;
+  max-width: 200px; align-self: flex-start;
+  animation: fadeUp 0.25s ease-out;
+}
+.thinking-dots { display: flex; gap: 4px; }
+.thinking-dots span { width: 8px; height: 8px; background: var(--ink-muted); border-radius: 50%; animation: bounce 1.2s infinite; }
+.thinking-dots span:nth-child(2) { animation-delay: 0.15s; }
+.thinking-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+.thinking-label { font-size: 0.82rem; color: var(--ink-muted); font-style: italic; }
+
+/* ── Idle banner ───────────────────────────────────────────────── */
+.idle-banner {
+  /* No footer under the chat any more, so this sits just above the bottom edge,
+     clear of the iPhone home indicator. */
+  position: fixed; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%);
+  background: var(--amber-bg); border: 1px solid #fcd34d; border-radius: var(--radius);
+  padding: 10px 20px; font-size: 0.82rem; color: var(--amber); font-weight: 500;
+  box-shadow: var(--shadow); z-index: 500; display: flex; align-items: center; gap: 8px;
+  animation: fadeUp 0.3s ease-out;
+}
+.idle-banner i { font-size: 1.1rem; }
+
+/* ── Mobile / Desktop visibility ──────────────────────────────── */
+
+/* ── Mobile Drawer ────────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .chat-layout { grid-template-columns: var(--tools, 170px) 1fr 200px; }
+  .chat-layout.help-collapsed { grid-template-columns: var(--tools, 170px) 1fr; }
+}
+@media (max-width: 860px) {
+
+  .chat-layout,
+  .chat-layout.help-collapsed { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  /* The tools sit in a scrollable strip above the conversation. */
+  .panel-tools {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .panel-tools .turn-counter {
+    padding: 0 12px 0 0; margin: 0;
+    border-bottom: none; border-right: 1px solid var(--border-light);
+    flex-wrap: nowrap; flex-shrink: 0;
+  }
+  .tool-btn { width: auto; white-space: nowrap; flex-shrink: 0; }
+  .tool-dl-dropdown { left: 0; right: auto; min-width: 160px; }
+  /* Help has no room beside the chat, so it covers it while open. */
+  .panel-help {
+    position: fixed; inset: auto 0 0 0; top: 0; z-index: 200;
+    border-left: none; box-shadow: var(--shadow-lg);
+  }
+  .panel-help.panel-hidden { display: none !important; }
+  .chat-timeline { padding: 16px; }
+  /* Phones: the answer needs the whole width to stay readable. */
+  .chat-bubble.assistant { width: 100%; max-width: 100%; }
+  .chat-bubble.user { max-width: 92%; }
+  .chat-input-area { padding: 12px 16px 16px; }
+}
+/* Phones: four 44px buttons + menu + logo leave no room for the title and
+   dots. Without this the header is ~460px wide and Android Chrome lays the
+   whole page out at that width (off-screen buttons, zoomed-out page). The
+   logo and the "n / 5" count stay. */
+@media (max-width: 480px) {
+  .chat-header { padding: 0 8px; }
+  .header-title, .turn-label, .turn-dots { display: none; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Feature 2 — Quotes panel
+   ══════════════════════════════════════════════════════════════ */
+.quotes-panel {
+  margin-top: 14px;
+  border-top: 1px solid #e8dfc8;
+  padding-top: 10px;
+}
+.quotes-panel-header {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8a7a60;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.quotes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quote-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: linear-gradient(135deg, #fdf8ee, #faf4e4);
+  border-left: 3px solid #c9a84c;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 12px;
+}
+.quote-icon {
+  color: #c9a84c;
+  font-size: 0.9rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.quote-text {
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #3a2e1a;
+  /* min-width: 0 lets this flex child shrink below its content size, and
+     overflow-wrap makes a long unbroken citation wrap instead of forcing
+     the row wider than the bubble (which the ancestor `.panel` would then
+     clip rather than scroll). */
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Feature 3 — Source chunks panel
+   Shows source file name + theme only. No RRF score.
+   Confidence badge thresholds: High>=0.625, Med>=0.5.
+   ══════════════════════════════════════════════════════════════ */
+.sources-toggle-row {
+  margin-top: 12px;
+}
+.btn-sources-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+@media (hover: hover) { .btn-sources-toggle:hover {
+  background: var(--brand-primary-bg);
+  color: var(--brand-primary-light);
+  border-color: var(--brand-primary-light);
+} }
+.sources-count {
+  font-weight: 600;
+  color: var(--brand-primary-light);
+}
+.conf-badge {
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-left: 4px;
+}
+.conf-low    { background: #fee2e2; color: #dc2626; }
+
+.sources-panel {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeUp 0.2s ease-out;
+}
+.source-chunk {
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+@media (hover: hover) { .source-chunk:hover {
+  border-color: var(--brand-primary-light);
+  background: var(--brand-primary-bg);
+  box-shadow: 0 2px 8px rgba(230, 125, 31, 0.1);
+} }
+.source-chunk-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.source-num {
+  width: 20px;
+  height: 20px;
+  background: var(--brand-primary-light);
+  color: white;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.source-file {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.source-theme {
+  font-size: 0.7rem;
+  background: #f0fdf4;
+  color: #15803d;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+.source-open-icon {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+@media (hover: hover) { .source-chunk:hover .source-open-icon {
+  color: var(--brand-primary-light);
+} }
+.source-preview {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* ── Answer header, reliability badge, notice banner ── */
+.explanation-header { font-weight: 600; font-size: 0.95rem; color: var(--brand-primary); margin-bottom: 6px; }
+.rel-badge { padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; margin-left: 4px; }
+.rel-very-high { background: #bbf7d0; color: #166534; }
+.rel-high      { background: #dcfce7; color: #15803d; }
+.rel-medium    { background: #fef9c3; color: #a16207; }
+.rel-low       { background: #fee2e2; color: #dc2626; }
+.rel-standalone { display: inline-block; margin-top: 8px; margin-left: 0; }
+.notice-banner { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.82rem; margin-bottom: 8px; }
+.source-chunk { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ── Chat-start notice: what not to type, and what may be published ───── */
+/* The publication opt-out, sitting with the other fine print under the composer.
+   The wording that explains it lives in Help, under "Please don't". */
+.publish-toggle {
+  /* Centred under the composer, directly above the disclaimer. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-light, #4b5563);
+  cursor: pointer;
+}
+.publish-toggle input { width: 14px; height: 14px; cursor: pointer; flex-shrink: 0; }
+
+/* Browser-side personal-data note, on the counter's line */
+.personal-data-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: #b45309;
+}
+.personal-data-note i { margin-right: 4px; }
+
+/* ── Published (expert-reviewed) list in the left panel ──────────────── */
+
+/* ── Download menu in the header (the only way to keep a conversation) ── */
+
+/* ── Published tab: a plain list of links ──────────────────────────────── */
+.published-links { list-style: none; margin: 0; padding: 0; }
+.published-links li { margin-bottom: 4px; }
+.published-link {
+  display: block;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.published-link:hover { background: #fff; border-color: var(--border-light, #e5e7eb); }
+.published-link.disabled { pointer-events: none; opacity: 0.5; }
+.published-link-title {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1a4fa0;
+  line-height: 1.35;
+}
+.published-link-meta { display: block; margin-top: 3px; font-size: 11.5px; color: #6b7280; }
+
+/* ── Header: Chat <-> Published toggle ────────────────────────────────── */
+
+/* ── End of a conversation: a modal, so the choice is not missed ───────── */
+.finished-modal h3 { line-height: 1.35; }
+
+/* ── Published view ───────────────────────────────────────────────────── */
+.chat-timeline.no-backdrop { background-image: none; }
+.published-pane { background-image: none; display: block; padding: 24px 32px; }
+.published-pane .published-links { max-width: 70ch; }
+.published-pane .published-link { padding: 12px 14px; border: 1px solid var(--border-light, #e5e7eb); background: var(--bg-surface, #fff); margin-bottom: 8px; }
+.published-pane .published-link-title { font-size: 0.92rem; }
+@media (max-width: 860px) { .published-pane { padding: 16px; } }
+
+/* ── Header: the emblem and what this app is ──────────────────────────── */
+.chat-header { gap: 12px; justify-content: flex-start; height: auto; padding: 10px 16px; }
+.header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.25;
+}
+.header-subtitle {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+/* ── Chat / Published tabs ────────────────────────────────────────────── */
+.view-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.view-tab:hover:not(:disabled) { color: var(--ink); background: var(--bg-surface-alt); }
+.view-tab.is-active { color: var(--brand-primary); border-bottom-color: var(--brand-primary); }
+.view-tab:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Left panel: where the conversation stands, and what you can do ───── */
+.panel-tools {
+  border-right: 1px solid var(--border-light);
+  background: #fdf8f0;
+  padding: 14px 10px;
+  gap: 6px;
+}
+.panel-tools .turn-counter {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 8px 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-light);
+}
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-light);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tool-btn i { font-size: 1rem; color: var(--ink-muted); }
+.tool-btn:hover:not(:disabled) { background: var(--bg-surface); border-color: var(--border-light); color: var(--ink); }
+.tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.tool-btn.is-on { background: var(--brand-primary-bg); border-color: var(--brand-primary-light); color: var(--brand-primary); }
+.tool-btn.is-on i { color: var(--brand-primary); }
+.tool-leave { color: var(--red); }
+.tool-leave i { color: var(--red); }
+.tool-leave:hover:not(:disabled) { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+.tool-dl-wrapper { position: relative; }
+.tool-dl-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+.tool-dl-dropdown button {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 8px 10px;
+  border: none; border-radius: 5px; background: none;
+  font: inherit; font-size: 0.8rem; color: var(--ink); text-align: left; cursor: pointer;
+}
+.tool-dl-dropdown button:hover { background: var(--bg-surface-alt); }
+
+/* ── Tool rail: expand / collapse ─────────────────────────────────────── */
+.tools-handle {
+  align-self: flex-end;
+  width: 28px; height: 28px;
+  margin-bottom: 2px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+.tools-handle:hover { color: var(--ink); border-color: var(--border); }
+
+.panel-tools.is-collapsed { padding: 14px 8px; align-items: center; }
+.panel-tools.is-collapsed .tools-handle { align-self: center; }
+/* The counter keeps its dots but loses the word and the x / y, which will not fit. */
+.panel-tools.is-collapsed .turn-counter { flex-direction: column; gap: 6px; padding: 8px 0 12px; }
+.panel-tools.is-collapsed .turn-label,
+.panel-tools.is-collapsed .turn-number,
+.panel-tools.is-collapsed .tool-label { display: none; }
+.panel-tools.is-collapsed .turn-dots { flex-direction: column; gap: 5px; }
+.panel-tools.is-collapsed .tool-btn { justify-content: center; padding: 9px 0; gap: 0; }
+/* Dropping out of the rail, so it is not clipped by the 58px column. */
+.panel-tools.is-collapsed .tool-dl-dropdown { left: 0; right: auto; min-width: 150px; }
+
+/* ── Phones/tablets: the tools become one compact strip ────────────────────
+   Must come AFTER the desktop rail rules above: they share specificity, so
+   earlier placement let `.tool-btn {width:100%}` and the is-collapsed rules win
+   and push Download/Help/Leave off-screen. The rail's expand/collapse is
+   meaningless here, so it is hidden and collapse state is ignored. */
+@media (max-width: 860px) {
+  .tools-handle { display: none; }
+  .panel-tools, .panel-tools.is-collapsed {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    gap: 4px; padding: 6px 10px; overflow: visible;
+  }
+  .panel-tools .turn-counter,
+  .panel-tools.is-collapsed .turn-counter {
+    flex-direction: row; gap: 8px; padding: 0 10px 0 0; margin: 0;
+    border-bottom: none; border-right: 1px solid var(--border-light);
+  }
+  .panel-tools.is-collapsed .turn-number { display: inline; }
+  .panel-tools.is-collapsed .turn-dots { flex-direction: row; }
+  .tool-btn, .panel-tools.is-collapsed .tool-btn {
+    width: auto; flex: 0 0 auto; justify-content: center;
+    min-height: 40px; padding: 8px 10px; gap: 6px; white-space: nowrap;
+  }
+  .panel-tools.is-collapsed .tool-label { display: inline; }
+  .tool-dl-dropdown, .panel-tools.is-collapsed .tool-dl-dropdown { left: auto; right: 0; min-width: 160px; }
+}
+/* Narrow phones: icons only, so all four always fit on one line. */
+@media (max-width: 600px) {
+  .panel-tools .tool-label, .panel-tools.is-collapsed .tool-label { display: none; }
+  .tool-btn i { font-size: 1.2rem; }
+  .tool-btn, .panel-tools.is-collapsed .tool-btn { min-width: 44px; }
+}
+
+.modal-card .download-note { margin: 14px 0 0; font-size: 0.82rem; }

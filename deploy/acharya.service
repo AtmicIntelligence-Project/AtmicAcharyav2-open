@@ -1,0 +1,37 @@
+[Unit]
+Description=Atmic Acharya - FastAPI backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aiuser
+Group=aiuser
+WorkingDirectory=/home/aiuser/AtmicAcharyav2/backend
+EnvironmentFile=/home/aiuser/AtmicAcharyav2/backend/.env
+# ONE worker on purpose: sessions, active-endpoint state and the models live in
+# process memory. Do not raise --workers until that state moves out of memory.
+ExecStart=/home/aiuser/AtmicAcharyav2/backend/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --timeout-keep-alive 30
+Restart=on-failure
+RestartSec=5
+# Loading models + ~340 MB of chunks takes a while on first start
+TimeoutStartSec=300
+LimitNOFILE=65536
+
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# DB, model cache (HF downloads) and vector cache; everything else is read-only
+ReadWritePaths=/home/aiuser/db /home/aiuser/.cache /home/aiuser/AtmicAcharyav2/backend/data_cache
+# Optional memory guard (tune after load test): MemoryMax=6G
+
+[Install]
+WantedBy=multi-user.target

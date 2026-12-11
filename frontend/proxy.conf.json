@@ -1,0 +1,14 @@
+{
+  "_comment": [
+    "DEV SERVER ONLY — this file is used by 'ng serve' and has no effect in production.",
+    "In production, nginx proxies /auth, /query, /session, /understood, /saved-chats, to FastAPI.",
+    "Never deploy this file or reference it outside the Angular dev server.",
+    "secure:false disables SSL cert verification for localhost — correct for local dev only."
+  ],
+  "/auth":        { "target": "http://localhost:8000", "secure": false, "changeOrigin": true },
+  "/query":       { "target": "http://localhost:8000", "secure": false, "changeOrigin": true },
+  "/session":     { "target": "http://localhost:8000", "secure": false, "changeOrigin": true },
+  "/understood":  { "target": "http://localhost:8000", "secure": false, "changeOrigin": true },
+  "/saved-chats": { "target": "http://localhost:8000", "secure": false, "changeOrigin": true },
+  "/health":      { "target": "http://localhost:8000", "secure": false, "changeOrigin": true }
+}

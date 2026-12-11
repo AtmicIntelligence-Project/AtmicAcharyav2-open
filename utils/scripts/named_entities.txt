@@ -1,0 +1,628 @@
+# Names in the books (Layer-2 chunks of Self-Realisation, Sri Ramana Leela, Letters from Sri Ramanasramam, Osborne,
+# the Arunachala Puranam / Mahatmyam passages) and names Bhagavan himself refers to: deities, sages and saints,
+# devotees, places of Tiruvannamalai, other kshetras. One entity per line, its spellings separated by " | " (first =
+# keyword name unless data/whos_who.json or a gazetteer group already names it). build_keywords.py makes one keyword
+# of each line, so a question naming any spelling keeps the passages naming any other. Keywords only: these are not
+# gazetteer groups, so they never add words to a BM25 query. Names that are also English words (Rama, Uma, Nandi, Ganga) are keywords only
+# through this file. A bare name shared by two entities is left out (Gautama: the rishi and the Buddha; Ganapati:
+# the god and the Muni; Lakshmi: the goddess and the cow; Meru: the hill and the Sri Chakra; Iswara: the Vedanta
+# concept Ishvara; Madhavaswami the attendant is not Swami Madhavatirtha).
+
+# --- Deities (Arunachala Puranam and others)
+Lord Siva | Siva | Shiva | Sivan | Lord Shiva | Mahadeva | Paramasiva
+Arunachaleswara | Arunachaleswarar | Lord Arunachaleswar | Lord Annamalai
+Goddess Parvati | Uma | Goddess Uma | Parvati Devi | Parvathi Devi | Goddess Parvathi | Goddess Gowri | Apithakuchambal | Apitakuchambal | Apeethakuchambal | Ambal | Goddess Sakti | Goddess Ishwari
+Brahma | Lord Brahma | Brahmadeva | Chaturmukha
+Vishnu | Lord Vishnu | Maha Vishnu | Mahavishnu | Sri Maha Vishnu | Narayana
+Goddess Lakshmi | Mahalakshmi | Lakshmi Devi
+Saraswati | Goddess Saraswati | Sarasvati
+Lord Subrahmanya | Kumara | Shanmukha | Shanmuga | Lord Muruga | Lord Subramania | Subramania | Subrahmanyeswara
+Lord Vinayaka | Sri Ganesa | Ganesh | Vigneswara | Pillaiyar | Idukku Pillaiyar
+Nandi | Nandikeswara | Nandikesvara
+Bhairava | Kala Bhairava
+Durga | Goddess Durga | Durgai Amman | Durgai
+Kali | Goddess Kali | Kalika
+Goddess Kamakshi | Kamakshi Amman
+Meenakshi | Goddess Meenakshi | Meenakshi Amman
+Ardhanariswara | Ardhanarisvara | Ardhanari
+Lingodbhava | Lingodbhavamurti | column of fire | column of light | Column of Effulgence | pillar of fire | pillar of light
+Guardians of the Eight Quarters | Guardians of the Eight | Ashta Dikpalakas | Ashta Dikpalas | Dikpalakas | Dikpalas | guardians of the quarters
+Indra | Lord Indra | Devendra
+Agni | Agni Deva | Agnideva | Fire God
+Yama | Yamadharma | Yama Dharmaraja | Lord of Death
+Nirruti | Niruthi | Nirriti | Niruti | Nairuti
+Varuna | Varuna Deva
+Vayu | Vayu Deva | Wind God
+Kubera | Kuberan
+Isana | Esana
+Surya | Sun God | Suryadeva | Surya Bhagavan
+Chandra | Moon God | Chandra Deva
+Krishna | Sri Krishna | Lord Krishna
+Rama | Sri Rama | Lord Rama | Sri Ramachandra
+Sita | Sita Devi
+Hanuman | Anjaneya | Maruti
+Dattatreya | Lord Dattatreya
+Virabhadra | Lord Virabhadra
+Lord Narasimha | Yoganarasimha | Lord Yoganarasimha | Narasimha Avatar
+Panduranga | Lord Panduranga | Vithoba | Vitthala | Vittala
+Jagannath | Lord Jagannath | Jagannatha
+Venkateswara | Lord Venkateswara | Sri Venkateswara | Venkataramanaswami | Balaji
+Bhoo Devi | Bhudevi | Goddess Earth | Mother Earth
+Manmatha | Kamadeva
+Bhuminatha | Bhuminatheswara | Bhoominatheswara | Bhuminatha Temple | Bhoominatheswara Temple
+Atulyanatheswara | Atulyanatheswarar | Atulyanatheswara Temple
+
+# --- Figures of the Arunachala Puranam
+Gautama Rishi | Gautama Maharishi | Sage Gautama
+Uma Sahasram | Umasahasram | Uma Sahasra
+Vajrangada Pandya | Vajrangada Pandiyan | King Vajrangada | Vajrangada
+Vallala Maharaja | King Ballala | Ballala | Vallala Raja | Vallala
+Arunagiri Yogi | Arunagiriyogi | Arunagiri Yogiswara | Arunagiri Yogeeswara
+King Pradatta | Pradatta
+King Pulaka | Pulaka
+King Prabuddhadevaraya | Prabuddhadevaraya
+
+# --- Places of Tiruvannamalai: tirthams, lingams, gopurams, shrines, caves
+Pali Tirtham | Pali Theertham | Pali Teertham | Pali Tirtha | Pali Tank | Palitheertham | Palitirtham | Palitheertham tank
+Ayyankulam | Ayyankulam Tank | Ayyan Kulam | Ayyankulam tank
+Agni Tirtham | Agni Tirtha | Agni Theertham
+Brahma Tirtham | Brahma Tirtha | Brahma Theertham
+Indra Tirtham | Indra Tirtha | Indra Theertham
+Sivaganga Tirtham | Siva Ganga Tirtham | Sivaganga Tirtha | Sivaganga Theertham
+Khadga Tirtham | Khadga Tirtha | Khadga Theertham
+Mulaipal Tirtham | Mulaipal Tirtha | Mulaippal Tirtham | Mulaipal Theertham
+Sona Tirtham | Sona Tirtha | Sona Theertham
+Pandava Tirtham | Pandava Tank | Pandava Theertham
+Indra Lingam | Indra Linga
+Agni Lingam | Agni Linga
+Yama Lingam | Yama Linga
+Nirruti Lingam | Niruthi Lingam | Nirriti Lingam | Nirudhi Lingam | Niruthi Linga
+Varuna Lingam | Varuna Linga
+Vayu Lingam | Vayu Linga
+Kubera Lingam | Kubera Linga
+Esanya Lingam | Isanya Lingam | Esanya Linga | Isanya Linga
+Surya Lingam | Surya Linga
+Chandra Lingam | Chandra Linga
+Kili Gopuram | Kili Gopura | Parrot Tower
+Vallala Gopuram | Vallala Raja Gopuram | Vallala Maharaja Gopuram
+Ammani Ammal Gopuram | Ammani Amman Gopuram
+Arunachaleswara Temple | Raja Gopuram | Sri Arunachaleswara Temple | Sri Arunachala Temple | Arunachala Temple
+Gopura Subrahmanya Temple | Gopura Subrahmanyeswara Temple | Gopurattu Ilaiyanar
+Arunagirinathar Temple | Arunagirinatha Temple | Arunagirinathar shrine
+Isanya Mutt | Eesanya Mutt | Ishanya Mutt | Isanya Math | Esanya Mutt
+Sivaganga Mutt | Sivaganga Math
+Satguru Cave | Sadguru Cave | Sadguruswami Cave | Sadguru Swami Cave | Satguru Swami Cave
+Seven Springs | Saptha Kanni | Sapta Kanni
+Durgai Amman Temple | Durga Temple | Durgai Amman Koil
+Ramana Nagar | Ramananagar
+Kalyana Mandapam | Kalyana Mandapa
+Nirvana Room | Nirvana room | the room where Bhagavan left the body
+Dispensary | Ashram dispensary | the dispensary
+Book Store | Book Depot | bookstall | book stall | Ashram book store
+Dining Hall | dining hall | Ashram dining hall
+Ashram library | Library
+Guest Rooms | guest rooms | Ashram guest rooms
+Arunachala | Sona Hill | Red Hill | Red Mountain | Crimson Hill | Sonagiri | Arunachala Hill | Aruna Hill | Hill of Fire
+
+# --- Other kshetras
+Chidambaram | Thillai | Tillai
+Kanchipuram | Kanchi | Conjeevaram | Kancheepuram
+Tiruvanaikoil | Tiruvanaikkaval | Thiruvanaikaval | Jambukeswaram | Jambukeswara
+Kalahasti | Srikalahasti | Sri Kalahasti | Kalahasthi
+Rameswaram | Rameshwaram
+Kasi | Kashi | Benares | Banaras | Varanasi | Benaras
+Tirupati | Tirumala | Tirupathi
+Palani | Palni
+Kailas | Kailash | Kailasa | Mount Kailash | Mount Kailas | Mount Kailasa
+Kedarnath | Kedarnath temple
+Badrinath | Badri | Badrinarayan
+Pandharpur | Pandarpur
+Srirangam | Sri Rangam
+Sringeri | Sringeri Mutt | Sringeri Math | Sringeri Matha
+Tiruvottiyur | Thiruvottiyur
+Tiruvarur | Thiruvarur
+Tiruchendur | Thiruchendur
+Gokarna | Gokarnam
+Haridwar | Hardwar
+Rishikesh | Hrishikesh
+Dwaraka | Dwarka | Dvaraka
+Puri | Jagannath Puri
+Mathura | Muttra
+Brindavan | Vrindavan | Brindaban | Vrindavanam
+Ayodhya
+Kumbakonam
+Tirukoilur | Tirukkoyilur | Tirukoilur Mutt
+Vedaranyam | Vedaranyam Temple
+Alagar Koil | Alagarkoil | Azhagar Koil
+Mount Abu
+Mount Mandara | Mandara mountain
+Himalayas | Himalaya | Himalayan
+Ganga | Ganges | River Ganga | River Ganges | Gangotri
+Kaveri | Cauvery | River Kaveri
+Amarnath
+Tiruvengadu | Thiruvengadu | Tiruvenkadu
+Sabarimala | Sabari Malai
+Guruvayur | Guruvayoor
+Kurukshetra
+Meenakshi Temple | Madurai Meenakshi Temple | Meenakshi Amman Temple
+Mecca | Makkah
+Jerusalem
+
+# --- Sages and saints (in the books and referred to by Bhagavan)
+Vasishta | Vasishtha | Vasistha | Sage Vasishta | Vasishta Maharshi | Sage Vasishtha
+Vamadeva | Sage Vamadeva
+Vyasa | Veda Vyasa | Vyasa Bhagavan | Badarayana | Sage Vyasa
+Sanaka | Sanandana | Sanatana | Sanatkumara | Sanatkumar | Sanakadi | four Kumaras | Sanaka and others
+Sanatsujata | Sri Sanatsujata
+Narada | Narada Maharshi | Sage Narada
+Agastya | Agastya Rishi | Agasthya | Sage Agastya
+Suka | Sukha | Suka Maharshi | Sukadeva | Suka Brahma Rishi | Sukabrahmam
+Janaka | King Janaka | Rajarshi Janaka
+Ashtavakra | Sage Ashtavakra
+Ribhu | Sage Ribhu | Ribhu Rishi
+Nidagha
+Jada Bharata | Jadabharata | Jada Bharatha
+Prahlada | Prahlad | Prahlada Alwar
+Dhruva
+Markandeya
+Viswamitra | Vishwamitra | Sage Viswamitra
+Bhrigu | Sage Bhrigu
+Yajnavalkya
+Uddalaka
+Svetaketu | Swetaketu
+Nachiketas | Nachiketa
+Kapila | Sage Kapila
+Patanjali
+Gaudapada
+Vidyaranya
+Valmiki
+Kannappa | Kannappar | Kannappa Nayanar | Kannappan
+Nandanar | Nanda the Pariah
+Pattinathar | Pattinattar | Saint Pattinathar | Pattinattu Pillai
+Nammalvar | Saint Nammalvar
+Andal
+Sekkizhar | Sekkilar
+Tiruvalluvar | Thiruvalluvar | Valluvar
+Kumaraguruparar | Kumaraguruparar Swamigal
+Manikkavachakar | Saint Manikkavachakar | Saint Manickavachakar | Manickavasagar
+Tirujnanasambandar | Jnana Sambandar | Saint Jnana Sambandar | Thirugnanasambandar | Tirugnanasambandar | Sambanthar
+Appar | Saint Appar | Marul Neekkiyar
+Sundaramurthi | Saint Sundarar | Sundaramurti Swami | Sundaramurthi Nayanar | Sundaramoorthy
+Tayumanavar | Saint Thayumanavar | Saint Tayumanavar
+Arunagirinathar | Sage Arunagirinatha | Saint Arunagirinathar
+Allama Prabhu | Allama
+Akka Mahadevi
+Kabir | Saint Kabir | Kabirdas
+Tukaram | Saint Tukaram
+Namdev | Nam Dev | Namadeva | Saint Namadeva | Namdeo
+Jnaneswar | Jnaneshwar | Jnanadeva | Jnaneswar Maharaj | Gnaneswar | Dnyaneshwar
+Saint Eknath | Eknath
+Swami Ramdas | Papa Ramdas | Ramdas
+Chaitanya | Sri Krishna Chaitanya | Chaitanya Mahaprabhu | Gauranga
+Mirabai | Meera | Mira Bai | Meerabai
+Tulsidas | Tulasidas
+Ramakrishna | Sri Ramakrishna | Ramakrishna Paramahamsa | Ramakrishna Paramahansa
+Vivekananda | Swami Vivekananda
+Aurobindo | Sri Aurobindo
+Narayana Guru | Sri Narayana Guru
+Ramalinga Swami | Ramalinga Swamigal | Vallalar | Ramalinga Adigal
+Sadasiva Brahmendra | Sadasiva Brahman
+Sai Baba | Shirdi Sai Baba
+Meher Baba
+Buddha | Gautama Buddha | Lord Buddha | the Buddha
+Mahavira | Mahaveer
+Jesus | Jesus Christ | Christ | Lord Jesus
+Mohammed | Muhammad | Prophet Mohammed | Prophet Muhammad
+Ramanuja | Ramanujacharya | Sri Ramanuja
+Madhva | Madhvacharya | Madhwacharya
+Mouna Swami | Mauni Swami | Mauna Swami
+Jatai Swami | Jadai Swami
+Yogi Ramiah | Ramaiah Yogi | Ramiah Yogi
+Tiruppugazh Swami | Vallimalai Swami | Vallimalai Murugar
+Amritananda Yati | Amritananda
+Swami Sivananda | Sivananda Saraswati
+
+# --- Devotees (Letters, Sri Ramana Leela, Self-Realisation)
+Narayana Iyer | Registrar Narayana Iyer | Narayana Aiyar
+Somasundaram Pillai | Somasundara Pillai
+Alamelu Ammal | Alamelu Amma
+Janaki Ammal | Janakiammal
+Sambasiva Rao
+Ramachandra Rao
+Ranga Aiyar | Ranga Iyer
+Rangaswami Iyengar | Rangaswamy Iyengar
+Vaikunta Vasar | Vaikuntavasar | Vaikunta Vasa
+Rangaswami | Rangaswamy | attendant Rangaswami
+Natesa Iyer
+Narayana Reddi | Narayana Reddy
+Jagadiswara Sastri | Jagadeeswara Sastri | Jagadeeswara Shastri | Jagadish Sastri | Jagadisa Sastri
+Ramachandra Aiyar | Ramachandra Iyer
+Vasudeva Sastri | Vasudeva Sastry
+Arunachalam Pillai | Arunachala Pillai
+Anantanarayana Rao | Ananthanarayana Rao
+Somasundara Swami
+Ramaswami Reddiar | Omandur Ramaswami Reddiar | O. P. Ramaswami Reddiar
+Venkatarama Iyer | Venkatarama Ayyar | Venkatrama Aiyar
+Krishna Premi
+Chinta Dikshitulu
+Rajendra Prasad | Sri Rajendra Prasad | Dr. Rajendra Prasad
+Jamnalal Bajaj
+Manu Subedar
+Appu Sastri
+Pichu Iyer
+Dandapani Swami
+Arunachala Mudaliar
+Ranganatha Iyer
+Ramanatha Iyer
+Ekanatha Rao | Ekanath Rao
+Subramania Iyer | Subrahmanya Iyer | Subramanya Iyer | Raja Subramania Iyer
+Sesha Iyer
+Duncan Greenlees
+Gopal Rao
+Lakshmana Iyer
+Padmanabha Swami
+Thangavelu Pillai
+Guruswami Mudaliar
+Pasupathi Iyer | Pashupathi Aiyar | Pasupati Iyer
+Kamakshi Ammal
+Krishnaswami | Krishnaswamy
+Balarama Reddy | Sri Balarama Reddy | Balaram Reddy
+Chellam Iyer
+Nagaraja Iyer
+Narasimha Iyer | Narasimha Aiyar
+Narayanaswami Iyer | Narayanaswami Aiyar
+Pachaiyappa Pillai
+Raghava Iyengar
+Sabhapathi Pillai
+Sankara Rao
+Srinivasa Iyer
+Srinivasa Rao | Mouni Srinivasa Rao
+Subba Rao
+Subba Reddy
+Swaminatha Iyer
+Viswanatha Iyer
+Vilakshanananda Swami
+Komutti Lakshmi Ammal
+Annapurni Ammal
+Bhikshu Shastri
+Duraiswami Iyer
+Ellappa Chettiar
+Gopala Pillai
+Kalyanasundaram Iyer
+Kandaswami | Kandaswamy Pillai | Kandaswami Pillai
+Krishnamurthy Iyer
+Kulumani Narayana Sastri
+Mani Iyer
+Musiri Subramania Iyer
+Nalla Pillai
+Natesa Swami
+Narayana Rao
+Parashurama Iyer
+Prakasa Rao
+Annamalai Chettiar | Raja Sir Annamalai Chettiar
+Rajam Iyer
+Raju Sastri | Sri Raju Sastri
+Rama Rao
+Ramasubba Iyer
+Ranga Rao
+Satakopa Naidu
+Sathappa Chettiar
+Satyanarayana Rao
+Seshagiri Aiyar | Seshagiri Iyer
+Shanmugam Pillai
+Shiva Rao
+Thambi Thorai
+Tilak Sastri
+Vaidyanatha Iyer | Vaidyanatha Aiyar
+Venkataswami Naidu
+Venkatachala Mudaliar | Venkatachala Mudali
+Viswanatha Sastri
+Salem Sundaram Chetty
+Morarji Desai
+Panna Lall
+Sundarananda Swami
+Pattabhi Ramayya | Yoga Pattabhiramaya
+Mahadeva Iyer
+Maharani of Baroda
+Maharaja of Mysore
+Madhavaswami | Madhava Swami
+Syed | Dr. Syed | Professor Syed
+
+# --- Visitors and devotees in Talks with Sri Ramana Maharshi (and Day by Day)
+T.K. Sundaresa Iyer | T. K. S. Iyer | Mr. T. K. S. Iyer | T.K.S. Iyer
+K. S. N. Iyer | Mr. K. S. N. Iyer | K.S.N. Iyer
+G.V. Subbaramayya | G. V. Subbaramiah | Mr. G. V. Subbaramiah
+B. V. Narasimha Swami | B. V. Narasimha Aiyar | B.V. Narasimha Aiyar
+Paul Brunton | P. Brunton | Mr. P. Brunton
+Maurice Frydman | M. Frydman | Mr. M. Frydman
+Swami Madhavatirtha | Swami Madhava Theertha | Madhava Theertha
+Grant Duff | G. Duff | Mr. G. Duff | Douglas Ainslie | Mr. Douglas Ainslie
+Duncan Greenlees | Mr. Greenlees
+Ramaswami Reddiar | O. P. Ramaswami Reddi | Mr. O. P. Ramaswami Reddi
+Chinta Dikshitulu | C. Dikshitulu | Mr. C. Dikshitulu
+Ekanatha Rao | Eknatha Rao | Mr. Eknatha Rao
+Balarama Reddy | Mr. Balaram
+T. P. Ramachandra Iyer | T.P. Ramachandra Aiyar | T.P. Ramachandra Aiyer | Mr. T.P. Ramachandra Aiyar
+Colombo Ramachandra | Mr. Colombo Ramachandra
+G. H. Mees | Dr. G. H. Mees | Dr. Mees
+Piggott | Mrs. Piggott | Mrs. M. A. Piggot | M. A. Piggott
+McIver | Mr. Mac | Mr. Mc
+B. C. Das | Mr. B. C. Das
+D. S. Sastri | Mr. D.S. Sastri | D.S. Sastri
+D. S. Sarma | Prof. D.S. Sarma | Professor D. S. Sarma
+K. L. Sarma | Mr. K. L. Sarma | Sri K. L. Sarma
+P. C. Desai | Mr. P.C. Desai | Mr. P. C. Desai
+Mrs. P. C. Desai | Mrs. Desai
+A. Bose | Mr. A. Bose | Mr. Bose
+B. K. Roy | Dr. B.K. Roy | Dr. Roy
+Dr. S. Rao | Dr. Siva Rao
+N. Subba Rao | Mr. N. Subba Rao
+G. V. Subba Rao | Mr. G.V. Subba Rao | Mr. G. Subba Rao
+Viswanatha Aiyar | Mr. Viswanatha Aiyar
+Venkatesa Sastrigal | Mr. Venkatesa Sastrigal
+Ramaswami Iyengar | Mr. Ramaswami Iyengar
+Annamalai Pillai | Mr. Annamalai Pillai
+Shamanna | Mr. Shamanna
+Siva Mohan | Mr. Siva Mohan
+Joshi | Mr. Joshi
+Swami Lokesananda | Lokesananda
+Swami Siddheswarananda | Siddheswarananda
+Swami Sambuddhananda | Sambuddhananda
+Swami Bharatananda | Bharatananda
+Swami Rama Tirtha | Rama Tirtha | Sri Rama Tirtha
+S. Radhakrishnan | Sir S. Radhakrishnan | Sarvepalli Radhakrishnan | Sir Sarvepalli Radhakrishnan
+C. V. Raman | Sir C. V. Raman
+Lady C. V. Raman
+Lady Bateman
+Lady Willingdon
+Hick-Riddingh | Mrs. Hick Riddingh | Mrs. J. C. S. Hick-Riddingh | Hick Riddingh
+Soona Dorabji | Miss Soona Dorabji
+Umadevi | Miss Umadevi | Miss W. Umadevi | W. Umadevi
+Masalavala | Dr. Masalavala
+Chenoy | Mrs. Chenoy
+E. Noye | Mrs. E. Noye | Mrs. Noye
+Henry Hand | Dr. Henry Hand | Dr. Hand
+Bernhard Bey | Dr. Bernhard Bey
+Mohammed Hafiz | Dr. Mohammed Hafiz | Mohammed Hafiz Syed
+C. R. Wright | Mr. C. R. Wright
+F. G. Pearce | Mr. F. G. Pearce
+V. K. Cholkar | Mr. V. K. Cholkar | Mr. Cholkar
+Bala Kak | Pandit Bala Kak
+John Woodroffe | Sir John Woodroffe | Arthur Avalon
+Radhakamal Mukerjee | Dr. Radhakamal Mukerjee
+Leena Sarabhai | Miss Leena Sarabhai
+Oliver Lacombe | Mr. M. Oliver Lacombe | Olivier Lacombe
+Popatlal Lohara | Dr. Popatlal Lohara
+Natverlal Parekh | Mr. Natverlal Parekh
+Gongrijp | Mrs. Gongrijp
+Stanley Jones | Dr. Stanley Jones | E. Stanley Jones
+Hearst | Mrs. Hearst
+Lowman | Mr. Lowman
+Ward Jackson | Mr. Ward Jackson
+P. Ramanathan | Sir P. Ramanathan
+Kundanlal Mahatani | K. A. Mahatani | Mr. K.A. Mahatani | Mr. K. Mahatani | Mr. Mahtani
+Hathee Singh | Mr. Hathee Singh | Miss Hathee Singh | Sarojini Hathee
+Norman Strathie | Sir Norman Strathie
+A. Lobo | Mr. A.Lobo | Mr. Lobo
+Kuppuswamy | Mr. Justice Kuppuswamy | Justice Kuppuswamy
+Emile Gatheir | Dr. Emile Gatheir
+Rukmini Lakshmipati | Mrs. Rukmini Lakshmipati
+Rosita Forbes | Mrs. Rosita Forbes
+Edward Carpenter | Mr. Edward Carpenter
+Kishorelal Mashruwala | Mr. Kishorelal Mashruwala | Kishorilal | Mr. Kishorilal
+S. S. Suryanarayana Sastri | Mr. S. S. Suryanarayana Sastri | Suryanarayana Sastri
+T. K. Doraiswami Iyer | Mr. T.K. Doraiswamy Iyer | Mr. T.K. Doraiswami Iyer | Prof. T.K. Doraiswami Aiyar | T.K.D. Iyer
+M. V. Ramaswami Aiyar | Mr. M.V. Ramaswami Aiyar | Mr. M.V.Ramaswami Aiyar
+K. S. Ramaswami Sastri | Mr. K. S. Ramaswami Sastri
+S. R. Venkatarama Sastri | Mr. S.R. Venkatarama Sastri
+T. V. Krishnaswami Aiyer | Mr. T.V. Krishnaswami Aiyer
+Raju Sastrigal | Sri Raju Sastrigal
+Madhavaraya Mudaliar | Mr. C. Madhavaraya Mudaliar
+Vaidyanatha Sthapathi | Sri Vaidyanatha Sthapathi
+Kasturi Chetti | Mr. Kasturi Chetti
+Airavatam Aiyer | Mr. Airavatam Aiyer
+Narasinga Rao | Mr. Narasinga Rao
+Thiagaraja Iyer | Mr. Thiagaraja Iyer
+Sitarama Rao | Mr. Sitarama Rao
+Rajagopala Sarma | Mr. Rajagopala Sarma
+Nanjunda Rao | Dr. Nanjunda Rao
+Girdhari Lal | Mr. Girdhari Lal
+Virabhadrayya | Mr. Virabhadrayya
+Venkatakrishnaiah | Mr. Venkatakrishnaiah
+Govindaramaiya | Mr. Govindaramaiya
+P. C. Nambiar | Dr. P.C. Nambiar
+P. D. Shroff | Mr. P. D. Shroff | Mrs. Shroff | Mr. Shroff
+P. C. Dewanji | Mr. P.C. Dewanji | Mr. Dewanji
+Gokul Bhai | Mr. Gokul Bhai
+Krishniah Chowdhuri | Sri Krishniah Chowdhuri
+Tirumal Rao | Mr. Tirumal Rao
+V. P. Sarathi | Mr. V.P. Sarathi
+Sivashanmugam | Mr. Sivashanmugam
+Daniel Thomas | Mr. Daniel Thomas
+Mirza Ismail | Sir Mirza
+Dodwell | Mrs. Dodwell | Mr. Dodwell
+Craig | Mrs. Craig
+Allison | Mrs. Allison
+Gasque | Mrs. Gasque
+Guirellis | Mrs. Guirellis
+Barwell | Mrs. Barwell
+Dowe | Mrs. Dowe
+Kamdin | Miss Kamdin
+Boman | Miss Boman
+Mayo | Miss Mayo
+Roorna Jennings | Mrs. Roorna Jennings
+J. M. Lorey | Mr. J. M. Lorey
+Kelly | Mr. Kelly | Mrs. Kelly
+Duval | Mr. Duval
+Phillips | Mr. Phillips
+Hague | Mr. Hague
+Sagarmull | Mr. Sagarmull
+Brijnarayan | Mr. Brijnarayan
+G. Shanmugham | Mr. G. Shanmugham
+Ramachandra Reddi | Mr. Ramachandra Reddi
+R. Narayana Aiyar | Mr. R. Narayana Aiyar
+Rajaratnam | Mr. Rajaratnam
+Sankara Dev | Mr. Sankara Dev
+Haridas | Dr. Haridas
+Gunaji | Sri Gunaji
+Swami Sivananda Saraswati
+
+# --- Everyday life: what a child (or anyone) asks about a person's life. Each is a "Bhagavan's ..." topic, always a
+# specific keyword (build_keywords.py), so "Was his brother married?" keeps both his brothers' and the marriage
+# passages; the phrases are how a question or a passage says it. Keywords only: kept out of the gazetteer, so they
+# never pad a teaching question's word search ("how do I sleep better").
+Bhagavan's marriage | married | marriage | marry | unmarried | not married | never married | did not marry | wedding | wife | husband | bride | bachelor
+Bhagavan's children | had no children | no children | childless | children of his own | his own children
+grihasta | householder | householders | household life | household duties | family life | family man | grihastha
+renunciation | renounce | renouncing | renounced | give up everything | give up the world | leave the world | renounce the world
+Bhagavan's job | job | jobs | occupation | profession | career | employment | employed | earn a living | earned his living | livelihood | salary | wages
+Bhagavan's money | money | rupees | rupee | wealth | wealthy | poverty | poor family | debts | debt | property | inheritance | possessions | owned nothing | cash | coins
+Bhagavan's friends | friends | friend | playmates | playmate | companions | schoolmates | classmates | boyhood friends
+Bhagavan's sports | sports | sport | games | football | wrestling | wrestled | swimming | swam | kabaddi | ball games | athletic | athlete
+Bhagavan's music | music | musical | singing | sang | songs | musician | veena | harmonium | bhajan | bhajans
+Bhagavan's art | painting | paintings | painted | drawing | drawings | sketch | portrait | portraits | artist | sculpture
+Bhagavan's hobbies | hobby | hobbies | pastime | pastimes | stitching | sewing | leaf plates | leaf-plates | carpentry | handicraft | book binding | bound books
+Bhagavan's food | food | foods | eat | eats | ate | eating | what he ate | meals | meal | breakfast | lunch | dinner | favourite food | favorite food | cooking | cooked | cook | kitchen | cutting vegetables | idli | upma | sambar
+Bhagavan's drinks | coffee | tea | milk | buttermilk | drinks | drank
+diet | eggs | fish | non-vegetarian | nonvegetarian
+Bhagavan's exercise | exercise | exercises | physical exercise | daily walk | went for a walk | walks on the hill | yoga asanas
+Bhagavan's health | health | healthy | illness | ill health | sick | sickness | fever | doctor | doctors | medicine | medicines | treatment | rheumatism | asthma | jaundice | eczema
+Bhagavan's sleep | sleep | slept | sleeping | woke up | wake up | waking up | nap | bedtime
+Bhagavan's daily routine | daily routine | routine | timetable | bathed | his bath | morning bath
+Bhagavan's education | education | school | schools | schooling | studies | studied | student | teacher | teachers | lessons | exam | exams | examination | homework | marks | grades | first in class | classroom | class teacher | headmaster | high school | Scott's Middle School | American Mission High School
+Bhagavan's languages | languages | language | learnt Telugu | learned Telugu | learnt Malayalam | learnt Sanskrit | knew Sanskrit | knew Tamil | knew Telugu | speak English | spoke English | spoke Tamil | read English
+Bhagavan's news and radio | newspaper | newspapers | radio | television | TV | internet | telephone | telegram
+Bhagavan's science | science | scientist | scientists | scientific | technology | machines | machine | physics | chemistry
+Bhagavan's geography | geography | map | maps | countries | continents
+Bhagavan's social sciences | social sciences | social science | history | economics | civics
+Bhagavan's mathematics | maths | mathematics | arithmetic | sums | calculation | numbers
+Bhagavan's clothes | clothes | clothing | loincloth | kaupina | kaupinam | dhoti | towel | dress
+Bhagavan's travels | travel | travelled | traveled | train | railway | bus | motor car | trip
+Bhagavan's humour | humour | humor | joke | jokes | joked | joking | laughed | laughter | funny | teased | teasing
+Bhagavan's photographs | photograph | photographs | photo | photos | camera | photographer
+Bhagavan's handwriting | handwriting | notebook | notebooks | fair copy | pen | pencil
+Bhagavan's childhood | childhood | boyhood | as a boy | little boy | young boy | schoolboy | when he was young | teenager | as a child
+Bhagavan's play | toys | toy | play | playing | played | marbles | kite | kites | hide and seek | climbing trees
+Bhagavan's pranks | naughty | mischief | mischievous | prank | pranks | punished | punishment | scolded | scolding
+Bhagavan's chores | chores | household work | sweeping | cleaning | grinding | carrying water | fetching water | helped in the kitchen
+Bhagavan's holidays | holiday | holidays | vacation | vacations | summer holidays | school holidays
+Bhagavan's birthday | birthday | birthdays | birthday celebration
+Bhagavan's festivals | festival | festivals | Pongal | Navaratri | celebration | celebrations
+Bhagavan's feelings | angry | anger | sad | sadness | cried | crying | wept | afraid | scared | lonely
+Bhagavan's kindness | kindness | compassion | compassionate | gentle | generous | generosity
+Bhagavan's courage | brave | bravery | courage | courageous | fearless | fearlessness
+Bhagavan's appearance | appearance | looked like | his height | his eyes | beard | shaved head | complexion | his body was
+Bhagavan's belongings | belongings | walking stick | his stick | kamandalu | water pot | sofa | couch | spectacles | glasses | umbrella
+Bhagavan's favourites | favourite | favorite | favourites | favorites | liked most | his liking
+Bhagavan's gifts | gift | gifts | birthday present | presents for | gave him a present
+Bhagavan's home | house | houses | family house | his home | where he lived | lived in a house
+Bhagavan's films and recordings | film | films | movie | movies | cinema | video | videos | documentary | voice recording | computer | mobile phone
+# --- His family and relatives (a question's "his father" is "Bhagavan's father" after resolve_he)
+Bhagavan's family | Bhagavan's relatives | Bhagavan's kin | Bhagavan's parents | Bhagavan's household
+Sundaram Iyer | Bhagavan's father | Sundaram Ayyar | Sundara Iyer | Sundara Ayyar
+Mother Alagammal | Bhagavan's mother | Mother Azhagammal
+Nagaswami | Bhagavan's elder brother | Bhagavan's eldest brother | Nagaswami Iyer | Nagaswamy
+Chinnaswami | Bhagavan's younger brother | Bhagavan's youngest brother | Swami Niranjanananda | Niranjanananda Swami
+Alamelu | Bhagavan's sister | Bhagavan's younger sister | Alamelu Ammal | Athai | sister Alamelu
+Lakshmi Ammal (grandmother) | Bhagavan's grandmother | Bhagavan's paternal grandmother | Sundaram Iyer's mother
+Venkateswara Iyer | Venkateswara Ayyar | Sundaram Iyer's elder brother | Bhagavan's paternal uncle
+Nelliappa Iyer | Nelliappier | Nelliappa Aiyar | Nelliappa Ayyar
+Subba Iyer | Subbier | Subbu Iyer | Subba Ayyar | Subbaiyar | Bhagavan's uncle Subba Iyer | uncle Subba Iyer
+T. N. Venkataraman | Bhagavan's nephew | Venkattu | Chinnaswami's son | Niranjanananda's son
+Janaki Ammal | Nagaswami's wife | Nagaswami's widow
+Mangalammal | Mangalam | Nagasundaram's wife | Chinnaswami's wife
+Meenakshi (Bhagavan's cousin) | Bhagavan's cousin
+V. Ganesan | Ganesan | Bhagavan's grandnephew
+V. S. Ramanan | V.S. Ramanan | Bhagavan's grandnephew Ramanan
+
+# --- Animals and birds he cared for (named), and kinds of creature
+Cow Lakshmi | Lakshmi the cow | the cow Lakshmi
+Jackie | Jackie the dog
+Karuppan | Karuppan the dog
+Chinna Karuppan | Chinna Karuppan the dog
+Jack the dog | the dog Jack
+Kamala the dog | the dog Kamala
+Seguppan | Seguppan the dog
+Nondi | Nondi the monkey | lame monkey
+Valli | Valli the deer
+Madhava, the white peacock | White Peacock | white peacock
+liberated crow | the crow | crow | crows
+monkeys | monkey | Monkey King | monkey chieftain | monkey Raja
+cows | cow | calf | calves | cattle
+dogs | dog | Ashram dogs | puppy | puppies
+peacocks | peacock | peahen | peahens
+squirrels | squirrel
+deer | fawn
+snakes | snake | cobra | cobras | serpent
+leopard | leopards | cheetah | panther
+pigeons | pigeon | pair of pigeons
+sparrows | sparrow
+parrots | parrot
+mongoose
+scorpions | scorpion
+cats | cat | kitten
+ants | ant
+bees | bee | hornets | hornet | wasps | wasp
+animals | animal | creatures | birds and animals | animals and birds
+birds | bird
+
+# --- Trees and plants
+banyan tree | banyan | giant banyan | banyan leaf
+mango tree | mango trees | mango grove | mango orchard | mango
+iluppai tree | iluppai | illuppai | mahua
+tamarind tree | tamarind
+plantain | banana | plantain leaf | plantain leaves | banana leaf
+coconut | coconut tree | coconut palm | coconuts
+palmyra | palmyra palm
+lotus | lotuses
+bilva | vilva | bael | bilva leaves
+pipal | peepal | aswattha | asvattha
+tulsi | tulasi | holy basil
+neem | neem tree | margosa
+screwpine | ketaki | thazhai
+sandalwood | sandal paste | sandal
+betel | betel leaves
+kalpaka tree | kalpaka | wish-fulfilling tree | kalpataru
+jack fruit | jackfruit | jack tree
+trees | tree | plants | plant | creepers | creeper
+
+# --- Category groups (their names; members below). People: by origin and language, women, attendants, authors.
+# Places: deities, kshetras, Tiruvannamalai temples and tirthams, Ashram buildings. Events: his life events.
+# A person may be in several groups. Review: membership is from the books and who's-who; Arunachala itself is in
+# none (it is named everywhere); bare "sage" is not a name (the books call Bhagavan the Sage).
+western devotees | western devotee | foreign devotees | foreign devotee | westerners | western visitors | european devotees | american devotees
+Tamil devotees | Tamil devotee
+Telugu devotees | Telugu devotee | Andhra devotees | Andhra devotee
+North Indian devotees | North Indian devotee
+Indian devotees | Indian devotee
+women devotees | woman devotee | lady devotees | lady devotee | women disciples
+Bhagavan's attendants | attendants | attendant | his attendants | his attendant
+authors and biographers | biographers | biographer | his biographers | chroniclers | authors
+sages and saints | saints and sages | saints | saint-poets | Tamil saints
+deities | deity | gods and goddesses | Hindu gods | Hindu deities
+kshetras | kshetra | holy places | places of pilgrimage | pilgrimage centres
+Tiruvannamalai temples and tirthams | temples of Tiruvannamalai | Tiruvannamalai temples | tirthams | temple tanks
+Ashram buildings | Ashram building | buildings of the Ashram | buildings in the Ashram
+Bhagavan's life events | life events | events of his life | events in his life | events of Bhagavan's life
+
+# --- Groups: "@ group: member, member". A chunk naming a member also carries the group's keyword, so "Who were
+# his brothers?" keeps the passages that just say Nagaswami, and "his family" keeps every relative's passages.
+@ Bhagavan's brothers: Nagaswami, Chinnaswami
+@ Bhagavan's family: Sundaram Iyer, Mother Alagammal, Bhagavan's ancestors, Alamelu, Lakshmi Ammal (grandmother), Venkateswara Iyer, Nelliappa Iyer, Subba Iyer, T. N. Venkataraman, Janaki Ammal, Mangalammal, Meenakshi (Bhagavan's cousin), V. Ganesan, V. S. Ramanan, Bhagavan's brothers
+@ animals: Cow Lakshmi, Jackie, Karuppan, Chinna Karuppan, Jack the dog, Kamala the dog, Seguppan, Nondi, Valli, monkeys, cows, dogs, squirrels, deer, snakes, leopard, mongoose, scorpions, cats, ants, bees
+@ birds: White Peacock, liberated crow, peacocks, pigeons, sparrows, parrots
+@ trees: banyan tree, mango tree, iluppai tree, tamarind tree, plantain, coconut, palmyra, lotus, bilva, pipal, tulsi, neem, screwpine, sandalwood, betel, kalpaka tree, jack fruit
+@ western devotees: Paul Brunton, Maurice Frydman, Major A.W. Chadwick, Arthur Osborne, Lucia Osborne, Frank H. Humphreys, Mrs. Eleanor Pauline Noye, Miss Merston, Miss Howes, Pascaline Mallet, W. Y. Evans-Wentz, Ella Maillart, S.S. Cohen, Sri Krishna Prem, Duncan Greenlees, Grant Duff, G. H. Mees, Piggott, McIver, Lady Bateman, Hick-Riddingh, Henry Hand, Bernhard Bey, C. R. Wright, F. G. Pearce, John Woodroffe, Oliver Lacombe, Gongrijp, Stanley Jones, Hearst, Lowman, Ward Jackson, Norman Strathie, Emile Gatheir, Rosita Forbes, Dodwell, Craig, Allison, Gasque, Guirellis, Barwell, Dowe, Mayo, Roorna Jennings, J. M. Lorey, Kelly, Duval, Phillips, Hague, Somerset Maugham, Cartier-Bresson
+@ Tamil devotees: Muruganar, A. Devaraja Mudaliar, K. Lakshmana Sarma, Viswanatha Swami, Echammal, Mudaliar Patti, Keerai Patti, Sadhu Natanananda, T.K. Sundaresa Iyer, Ramanatha Brahmachari, Uddandi Nayanar, M. Sivaprakasam Pillai, Manavasi Ramaswami Iyer, Sampurnammal, Ramaswami Pillai, T.R. Kanakammal, T.P. Ramachandra Iyer, Rangaswami Gounder, C.R. Pattabhi Raman, T.S. Rajagopala Iyer, Ammani Ammal, Sadhu Om, Annamalai Swami, Somasundara Swami, Natesa Iyer, Narayana Iyer
+@ Telugu devotees: Kavyakantha Ganapati Muni, Munagala S. Venkataramiah, Suri Nagamma, Gambhiram Seshayya, Varanasi Subbulakshmi Ammal, G.V. Subbaramayya, N. Balarama Reddy, Krishna Bhikshu, Yogi Ramaiah, Oruganti Venkatesa Sarma, Chinta Dikshitulu, Pattabhi Ramayya
+@ North Indian devotees: Dilip Kumar Roy, Chaganlal V. Yogi, Mrs. Dhar, Swami Yogananda, Rajendra Prasad, Jamnalal Bajaj, Morarji Desai, Manu Subedar, Bala Kak, Kishorelal Mashruwala, Leena Sarabhai, Gunaji, Haridas, Kundanlal Mahatani, Hathee Singh, Girdhari Lal, Brijnarayan, Sagarmull, Popatlal Lohara, Natverlal Parekh
+@ Indian devotees: Tamil devotees, Telugu devotees, North Indian devotees, Kunju Swami, Palaniswami, Ayyaswami, K.K. Nambiar
+@ women devotees: Suri Nagamma, Echammal, Mudaliar Patti, Keerai Patti, Lucia Osborne, Santammal, Varanasi Subbulakshmi Ammal, Sampurnammal, T.R. Kanakammal, Ammani Ammal, Mrs. Dhar, Miss Merston, Miss Howes, Mrs. Eleanor Pauline Noye, Pascaline Mallet, Ella Maillart, Anandammal, Dasi Rajambal, Alamelu Ammal, Kamakshi Ammal, Komutti Lakshmi Ammal, Annapurni Ammal, Maharani of Baroda, Lady Bateman, Lady Willingdon, Lady C. V. Raman, Soona Dorabji, Umadevi, Leena Sarabhai, Rukmini Lakshmipati, Rosita Forbes, Roorna Jennings, Mrs. P. C. Desai, Janaki Ammal, Mother Alagammal
+@ Bhagavan's attendants: Palaniswami, Kunju Swami, Madhavaswami, Krishnaswami, Ayyaswami, Viswanatha Swami, Annamalai Swami, Satyananda, Vaikunta Vasar, Rangaswami
+@ authors and biographers: B. V. Narasimha Swami, Arthur Osborne, Krishna Bhikshu, Suri Nagamma, A. Devaraja Mudaliar, Munagala S. Venkataramiah, K. Lakshmana Sarma, S.S. Cohen, T.K. Sundaresa Iyer, Kunju Swami, Paul Brunton, Major A.W. Chadwick, G.V. Subbaramayya, T.R. Kanakammal, Muruganar, Sadhu Natanananda, Kavyakantha Ganapati Muni, Sadhu Om, Frank H. Humphreys, M. Sivaprakasam Pillai, Gambhiram Seshayya, Dilip Kumar Roy, Swami Yogananda, W. Y. Evans-Wentz, G. H. Mees, Duncan Greenlees, Lucia Osborne
+@ sages and saints: Vasishta, Vamadeva, Vyasa, Sanaka, Sanatsujata, Narada, Agastya, Suka, Janaka, Ashtavakra, Ribhu, Nidagha, Jada Bharata, Prahlada, Dhruva, Markandeya, Viswamitra, Bhrigu, Yajnavalkya, Uddalaka, Svetaketu, Nachiketas, Kapila, Patanjali, Gaudapada, Vidyaranya, Valmiki, Kannappa, Nandanar, Pattinathar, Nammalvar, Andal, Sekkizhar, Tiruvalluvar, Kumaraguruparar, Manikkavachakar, Tirujnanasambandar, Appar, Sundaramurthi, Tayumanavar, Arunagirinathar, Allama Prabhu, Akka Mahadevi, Kabir, Tukaram, Namdev, Jnaneswar, Saint Eknath, Swami Ramdas, Chaitanya, Mirabai, Tulsidas, Ramakrishna, Vivekananda, Aurobindo, Narayana Guru, Ramalinga Swami, Sadasiva Brahmendra, Sai Baba, Meher Baba, Buddha, Mahavira, Jesus, Mohammed, Ramanuja, Madhva, Mouna Swami, Jatai Swami, Yogi Ramiah, Tiruppugazh Swami, Amritananda Yati, Swami Sivananda, Seshadri Swami, Sri Adi Sankaracharya, Sri Chandrasekharendra Saraswati, Sri Narasimha Bharati, Avvaiyar, St. Theresa, Gautama Rishi, Guru Namasivaya, Isanya Desikar, Virupaksha Devar
+@ deities: Lord Siva, Arunachaleswara, Goddess Parvati, Brahma, Vishnu, Goddess Lakshmi, Saraswati, Lord Subrahmanya, Lord Vinayaka, Nandi, Bhairava, Durga, Kali, Goddess Kamakshi, Meenakshi, Ardhanariswara, Lingodbhava, Guardians of the Eight Quarters, Indra, Agni, Yama, Nirruti, Varuna, Vayu, Kubera, Isana, Surya, Chandra, Krishna, Rama, Sita, Hanuman, Dattatreya, Virabhadra, Lord Narasimha, Panduranga, Jagannath, Venkateswara, Bhoo Devi, Manmatha, Bhuminatha, Atulyanatheswara, Lord Nataraja, Lord Dakshinamurti
+@ kshetras: Chidambaram, Kanchipuram, Tiruvanaikoil, Kalahasti, Rameswaram, Kasi, Tirupati, Palani, Kedarnath, Badrinath, Pandharpur, Srirangam, Sringeri, Tiruvottiyur, Tiruvarur, Tiruchendur, Gokarna, Haridwar, Rishikesh, Dwaraka, Puri, Mathura, Brindavan, Ayodhya, Kumbakonam, Tirukoilur, Vedaranyam, Alagar Koil, Mount Abu, Amarnath, Tiruvengadu, Sabarimala, Guruvayur, Kurukshetra, Meenakshi Temple
+@ Tiruvannamalai temples and tirthams: Pali Tirtham, Ayyankulam, Agni Tirtham, Brahma Tirtham, Indra Tirtham, Sivaganga Tirtham, Khadga Tirtham, Mulaipal Tirtham, Sona Tirtham, Pandava Tirtham, Indra Lingam, Agni Lingam, Yama Lingam, Nirruti Lingam, Varuna Lingam, Vayu Lingam, Kubera Lingam, Esanya Lingam, Surya Lingam, Chandra Lingam, Kili Gopuram, Vallala Gopuram, Ammani Ammal Gopuram, Arunachaleswara Temple, Gopura Subrahmanya Temple, Arunagirinathar Temple, Durgai Amman Temple, Patalalingam, Thousand Pillars Mandapam, Guha Namasivaya Temple, Pachaiamman Kovil, Adi Annamalai Temple, Ashta-Dik Lingams
+@ Ashram buildings: Nirvana Room, Dispensary, Book Store, Dining Hall, Ashram library, Guest Rooms, Old Hall, New Hall, Matrubhuteswara Temple, Bhagavan's Samadhi Shrine, Gosala, Jubilee Hall, Veda Patasala, Morvi Guest House
+@ Bhagavan's life events: Bhagavan's birth, death experience, leaving home, farewell note, arrival at Tiruvannamalai, first disciple, giving up giri pradakshina, Mahanirvana, Somerset Maugham, Arunachala Mahatmyam, father's death, boyhood reading of Periya Puranam, journey to Tiruvannamalai, Patala Lingam, Brahmana Swami, Gurumurtam, Pavalakkunru, Subba Iyer's death, Virupaksha Cave, Sivaprakasam Pillai, Bhagavan's naming, Pachaiamman Koil, Tortoise Rock, mother's settling with Bhagavan, Mother's Nirvana, 1924 robbery, first biography, recorder of Talks, Seshadri Swami, Golden Jubilee, Matrubhuteswara, sri chakra, New Hall, Old Hall, Sundara Mandiram, Jayanti, Lakshmi the cow, Bhagavan's illness, Cartier-Bresson, Ganapati Muni, Bhagavan's ancestors

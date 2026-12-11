@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Atmic Acharya</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <!-- The OM emblem from the app's own seal. The .ico covers the browsers that ask
+       for /favicon.ico by convention; the 256px PNG is what high-DPI tabs use. -->
+  <link rel="icon" type="image/png" sizes="256x256" href="favicon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <!-- No web fonts: the app is set in Verdana (styles.css), which every OS ships,
+       so nothing is fetched from Google and the page needs no third-party connection. -->
+  <style>
+    /* Only for the fallback above. Old-browser-safe on purpose. */
+    .boot-fallback {
+      max-width: 34em; margin: 12vh auto; padding: 0 24px;
+      font-family: Verdana, Geneva, sans-serif; color: #361500; text-align: center;
+    }
+    .boot-fallback h1 { font-size: 20px; margin: 0 0 12px; }
+    .boot-fallback p { font-size: 15px; line-height: 1.6; margin: 0 0 10px; }
+    .boot-fallback-sub { color: #7a6a5a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <!-- The markup inside <app-root> is what the browser shows until Angular boots,
+       and all Angular replaces it with the app. A browser too old to parse the
+       bundle (Internet Explorer: the code uses arrow functions, optional chaining
+       and nullish coalescing) never boots, so this stays on screen instead of the
+       blank page it would otherwise get. Deliberately plain HTML and inline CSS:
+       no custom properties, no flexbox, nothing newer than the message itself. -->
+  <app-root>
+    <div class="boot-fallback">
+      <h1>This browser is too old for Atmic Acharya</h1>
+      <p>
+        The app needs a current browser. Please open it in
+        <b>Chrome</b>, <b>Edge</b>, <b>Safari</b> or <b>Firefox</b> &mdash; any version
+        from the last few years will do.
+      </p>
+      <p class="boot-fallback-sub">
+        Internet Explorer is not supported; Microsoft retired it in 2022.
+      </p>
+    </div>
+  </app-root>
+  <noscript>
+    <div class="boot-fallback">
+      <h1>JavaScript is switched off</h1>
+      <p>Atmic Acharya needs JavaScript to run. Please turn it on and reload the page.</p>
+    </div>
+  </noscript>
+</body>
+</html>

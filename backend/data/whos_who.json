@@ -1,0 +1,1365 @@
+{
+ "_doc": "Who's who: people, deities, places, buildings, animals and events named in Sri Ramana literature. glossary.whos_who() matches `match` names (whole words, case and diacritics folded, longest match first) in the query and retrieved chunks; prompt_builder adds up to 5 hits to Key terms. `match` leaves out aliases that would hit unrelated text (Mother, Devi, Sakti, bare Ganapati, Palani, Annamalai, Guha, WHO). `not_after_initials`: a bare name right after initials is someone else (\"T. N. Venkataraman\" is the nephew). Relatives from prompt_builder's in-chunk who's-who line. Source: gazzetteer_and_glossary_upgrade.docx (citation markers removed, internal contradictions resolved).",
+ "entities": [
+  {
+   "name": "Sri Ramana Maharshi",
+   "category": "master",
+   "match": [
+    "Brahmana Swami",
+    "Venkataraman",
+    "Young Swami"
+   ],
+   "description": "Supreme Sage and Sadguru of Arunachala; advocate of Self-enquiry (Atma-Vichara); regarded by devotees as an avatar of Lord Skanda/Subrahmanya. Venkataraman was his boyhood name; Brahmana Swami and Young Swami were names used for him in his early years at Tiruvannamalai.",
+   "not_after_initials": true
+  },
+  {
+   "name": "Mother Alagammal",
+   "category": "family",
+   "match": [
+    "Alagammal",
+    "Alagamma",
+    "Azhagammal",
+    "Azhagamma",
+    "Soundaryamba"
+   ],
+   "description": "Mother of Sri Ramana Maharshi; lived with him at Virupaksha Cave and Skandasramam; attained Mukti (Liberation) on May 19, 1922. Her samadhi shrine is the Matrubhuteswara Temple."
+  },
+  {
+   "name": "Chinnaswami",
+   "category": "family",
+   "match": [
+    "Chinnaswami",
+    "Chinna Swami",
+    "Niranjanananda",
+    "Nagasundaram"
+   ],
+   "description": "Swami Niranjanananda, born Nagasundaram; younger brother of Sri Ramana Maharshi; Sarvadhikari (chief administrator) of Sri Ramanasramam from 1928 to 1953."
+  },
+  {
+   "name": "T. N. Venkataraman",
+   "category": "family",
+   "match": [
+    "T. N. Venkataraman",
+    "T.N. Venkataraman",
+    "T.N.Venkataraman",
+    "Sri Venkataraman"
+   ],
+   "description": "Sri Ramana Maharshi's nephew (son of his younger brother Chinnaswami); later President of Sri Ramanasramam. Not Bhagavan himself, whose boyhood name was also Venkataraman."
+  },
+  {
+   "name": "Sundaram Iyer",
+   "category": "family",
+   "match": [
+    "Sundaram Iyer",
+    "Sundaram Ayyar"
+   ],
+   "description": "Sri Ramana Maharshi's father, a pleader at Tiruchuzhi."
+  },
+  {
+   "name": "Nagaswami",
+   "category": "family",
+   "match": [
+    "Nagaswami",
+    "Nagaswamy"
+   ],
+   "description": "Sri Ramana Maharshi's elder brother."
+  },
+  {
+   "name": "Alamelu",
+   "category": "family",
+   "match": [
+    "Alamelu"
+   ],
+   "description": "Sri Ramana Maharshi's younger sister."
+  },
+  {
+   "name": "Nelliappa Iyer",
+   "category": "family",
+   "match": [
+    "Nelliappa Iyer",
+    "Nelliappa Ayyar"
+   ],
+   "description": "Sri Ramana Maharshi's paternal uncle, who came to Tiruvannamalai to take the young Swami home."
+  },
+  {
+   "name": "Dasi Rajambal",
+   "category": "devotee",
+   "match": [
+    "Dasi Rajambal",
+    "Rajambal"
+   ],
+   "description": "A woman Bhagavan spoke of with great respect: she vowed not to take her meal before feeding him, and fed him for about two months under the iluppai tree in the Big Temple, and for a day or two after he moved to Gurumurtam."
+  },
+  {
+   "name": "Lakshmi Ammal (grandmother)",
+   "category": "family",
+   "match": [
+    "Lakshmi Ammal (Grandmother)",
+    "Lakshmi Ammal the mother"
+   ],
+   "description": "Sri Ramana Maharshi's paternal grandmother, mother of Sundaram Iyer; present at his birth. Not Echammal, who was also called Lakshmi Ammal."
+  },
+  {
+   "name": "Seshadri Swami",
+   "category": "saint",
+   "match": [
+    "Seshadri Swami",
+    "Seshadri Swamigal"
+   ],
+   "description": "A saint of Tiruvannamalai, contemporary of Sri Ramana Maharshi, who protected the young Swami in his early days."
+  },
+  {
+   "name": "Arunachala",
+   "category": "deity",
+   "match": [
+    "Sonachala",
+    "Sonadri",
+    "Arunadri"
+   ],
+   "description": "The sacred hill at Tiruvannamalai (also called Sonachala, Sonadri, Arunadri, Annamalai); regarded as Lord Siva Himself in the form of a Linga of Light and the spiritual centre of the world."
+  },
+  {
+   "name": "Lord Siva",
+   "category": "deity",
+   "match": [
+    "Parameswara",
+    "Maheswara",
+    "Annamalaiyar",
+    "Sambhu",
+    "Rudra"
+   ],
+   "description": "The Supreme Lord / Absolute Reality in Saivism (also called Parameswara, Arunachaleswara, Annamalaiyar, Rudra, Sambhu); manifested as the Linga of Fire, Arunachala Hill."
+  },
+  {
+   "name": "Goddess Parvati",
+   "category": "deity",
+   "match": [
+    "Parvati",
+    "Parvathi",
+    "Apitakuchamba",
+    "Unnamulai Amman",
+    "Unnamulai",
+    "Gauri",
+    "Gowri"
+   ],
+   "description": "Divine consort of Lord Siva; at Tiruvannamalai she is Apitakuchamba (Unnamulai Amman). She performed penance at Pavazhakkunru to gain the left half of Siva (Ardhanareswara)."
+  },
+  {
+   "name": "Lord Subrahmanya",
+   "category": "deity",
+   "match": [
+    "Subrahmanya",
+    "Subramanya",
+    "Skanda",
+    "Murugan",
+    "Muruga",
+    "Kartikeya",
+    "Karttikeya",
+    "Ilayanar",
+    "Senani"
+   ],
+   "description": "Son of Siva and Parvati (also called Skanda, Murugan, Kartikeya, Ilayanar); deity of spiritual wisdom (Jnana). Sri Ramana Maharshi is considered by Ganapati Muni and others to be an incarnation of Skanda."
+  },
+  {
+   "name": "Lord Vinayaka",
+   "category": "deity",
+   "match": [
+    "Vinayaka",
+    "Ganesha",
+    "Ganesa",
+    "Pillayar",
+    "Vighneswara"
+   ],
+   "description": "Elephant-headed son of Siva and Parvati (also called Ganesha, Ganapati, Pillayar, Vighneswara); remover of obstacles. Not to be confused with Kavyakantha Ganapati Muni."
+  },
+  {
+   "name": "Lord Nataraja",
+   "category": "deity",
+   "match": [
+    "Nataraja"
+   ],
+   "description": "Lord Siva performing the cosmic dance of creation and dissolution at Chidambaram."
+  },
+  {
+   "name": "Lord Dakshinamurti",
+   "category": "deity",
+   "match": [
+    "Dakshinamurti",
+    "Dakshinamurthy",
+    "Dakshinamurthi"
+   ],
+   "description": "An aspect of Lord Siva as a youthful Guru who sits silently facing south under a banyan tree, instructing disciples through silence (Mouna Diksha, Chinmudra)."
+  },
+  {
+   "name": "Kavyakantha Ganapati Muni",
+   "category": "devotee",
+   "match": [
+    "Ganapati Muni",
+    "Ganapathi Muni",
+    "Kavyakantha",
+    "Nayana",
+    "Ganapati Sastri",
+    "Vasishta Ganapati Muni"
+   ],
+   "description": "Renowned Sanskrit scholar, poet and tapasvi, called Nayana by devotees; gave Brahmana Swami the name \"Bhagavan Sri Ramana Maharshi\"; author of Sri Ramana Gita, Sat-Darshanam and Sri Ramana Chatvarimsat."
+  },
+  {
+   "name": "Muruganar",
+   "category": "devotee",
+   "match": [
+    "Muruganar",
+    "Mugavai Kanna Murugan",
+    "Mugavapuri Murugan"
+   ],
+   "description": "Pre-eminent Tamil poet-saint and staunch devotee, called \"Bhagavan's shadow\"; recorded Bhagavan's oral teachings in Guru Vachaka Kovai; prompted the composition of Upadesa Undiyar and Ulladu Narpadu."
+  },
+  {
+   "name": "Suri Nagamma",
+   "category": "devotee",
+   "match": [
+    "Suri Nagamma",
+    "Nagamma"
+   ],
+   "description": "Devout lady inmate who recorded daily conversations and events in Telugu as letters to her brother, published as Letters from Sri Ramanasramam (Lekhalu)."
+  },
+  {
+   "name": "A. Devaraja Mudaliar",
+   "category": "devotee",
+   "match": [
+    "Devaraja Mudaliar"
+   ],
+   "description": "Former Public Prosecutor from Chittoor; long-time devotee who recorded Day by Day with Bhagavan and compiled Gems from Bhagavan."
+  },
+  {
+   "name": "Munagala S. Venkataramiah",
+   "category": "devotee",
+   "match": [
+    "Munagala",
+    "Venkataramiah",
+    "Venkataramaiah",
+    "Ramanananda Saraswati"
+   ],
+   "description": "Later Swami Ramanananda Saraswati; compiler and recorder of Talks with Sri Ramana Maharshi; translated Tripura Rahasya, Kaivalya Navaneetha and Advaita Bodha Deepika into English."
+  },
+  {
+   "name": "K. Lakshmana Sarma",
+   "category": "devotee",
+   "match": [
+    "Lakshmana Sarma",
+    "Lakshmana Sharma"
+   ],
+   "description": "Scholar (pen name 'WHO') who studied directly under Bhagavan for 20 years; author of Maha Yoga, Sri Ramana Hridayam (Sanskrit Ulladu Narpadu) and Guru Ramana Vachana Mala."
+  },
+  {
+   "name": "S.S. Cohen",
+   "category": "devotee",
+   "match": [
+    "Cohen"
+   ],
+   "description": "Iraqi-born Jewish devotee who lived at the Ashram for decades; author of Guru Ramana: Memories and Notes and Reflections on Talks with Sri Ramana Maharshi."
+  },
+  {
+   "name": "Viswanatha Swami",
+   "category": "devotee",
+   "match": [
+    "Viswanatha Swami",
+    "Viswanatha Brahmachari"
+   ],
+   "description": "Younger cousin and attendant of Bhagavan; fluent in Sanskrit and Tamil; close associate of Ganapati Muni and Muruganar; translated Talks into Tamil (Sri Ramana Vachanamrutham)."
+  },
+  {
+   "name": "Kunju Swami",
+   "category": "devotee",
+   "match": [
+    "Kunju Swami",
+    "Kunjuswami",
+    "Kunjuswamy"
+   ],
+   "description": "Early Malayali attendant who lived with Bhagavan at Skandasramam and Sri Ramanasramam from 1920 onwards; author of Living with the Master (Reminiscences)."
+  },
+  {
+   "name": "Palaniswami",
+   "category": "devotee",
+   "match": [
+    "Palaniswami",
+    "Palani Swami",
+    "Palaniswamy"
+   ],
+   "description": "Early attendant who served Bhagavan for 21 years, from Gurumurtham to Virupaksha Cave and Skandasramam, until his passing."
+  },
+  {
+   "name": "Echammal",
+   "category": "devotee",
+   "match": [
+    "Echammal",
+    "Echamma",
+    "Lakshmi Ammal"
+   ],
+   "description": "Devoted woman (Lakshmi Ammal) who brought food daily to Bhagavan on the hill for 38 consecutive years."
+  },
+  {
+   "name": "Mudaliar Patti",
+   "category": "devotee",
+   "match": [
+    "Mudaliar Patti",
+    "Mudaliar Paati",
+    "Mudaliar Granny"
+   ],
+   "description": "Elderly lady devotee who brought food to Bhagavan and the sadhus on the hill daily for many years, from 1908 onwards. Not the same person as Keerai Patti."
+  },
+  {
+   "name": "Keerai Patti",
+   "category": "devotee",
+   "match": [
+    "Keerai Patti",
+    "Keerai Paati",
+    "Alankaratthammani"
+   ],
+   "description": "Elderly lady (Alankaratthammani) who gathered wild greens (keerai) on Arunachala and cooked for Bhagavan and the sadhus from Virupaksha days; believed by devotees to have been reborn as Cow Lakshmi. Not the same person as Mudaliar Patti."
+  },
+  {
+   "name": "Sadhu Natanananda",
+   "category": "devotee",
+   "match": [
+    "Natanananda",
+    "Natesa Mudaliar"
+   ],
+   "description": "Devotee (formerly Natesa Mudaliar) who compiled Upadesa Manjari (Spiritual Instruction) and wrote commentaries on Bhagavan's Tamil works."
+  },
+  {
+   "name": "T.K. Sundaresa Iyer",
+   "category": "devotee",
+   "match": [
+    "Sundaresa Iyer",
+    "Sundaresa Aiyar",
+    "Sundaresa Ayyar",
+    "T.K.S."
+   ],
+   "description": "Local schoolmaster from Tiruvannamalai who first met Bhagavan at Virupaksha Cave in 1908 at age twelve; author of At the Feet of Bhagavan; served as translator in the Ashram."
+  },
+  {
+   "name": "Paul Brunton",
+   "category": "devotee",
+   "match": [
+    "Paul Brunton",
+    "Brunton",
+    "Raphael Hurst"
+   ],
+   "description": "British journalist and author (born Raphael Hurst) whose book A Search in Secret India (1934) introduced Sri Ramana Maharshi to the Western world."
+  },
+  {
+   "name": "Major A.W. Chadwick",
+   "category": "devotee",
+   "match": [
+    "Chadwick",
+    "Sadhu Arunachala"
+   ],
+   "description": "Retired British Army officer (Sadhu Arunachala) who lived permanently at Sri Ramanasramam from 1935 onwards; author of A Sadhu's Reminiscences."
+  },
+  {
+   "name": "Arthur Osborne",
+   "category": "devotee",
+   "match": [
+    "Arthur Osborne"
+   ],
+   "description": "English devotee, biographer and founder-editor of The Mountain Path journal; author of Ramana Maharshi and the Path of Self-Knowledge and The Teachings of Ramana Maharshi in His Own Words."
+  },
+  {
+   "name": "Lucia Osborne",
+   "category": "devotee",
+   "match": [
+    "Lucia Osborne",
+    "Mrs. Osborne",
+    "Mrs Osborne"
+   ],
+   "description": "Wife of Arthur Osborne (\"Mrs. Osborne\" in the devotees' diaries) and mother of Kitty; she treated Bhagavan's swollen cheek with homeopathy."
+  },
+  {
+   "name": "Maurice Frydman",
+   "category": "devotee",
+   "match": [
+    "Frydman",
+    "Bharatananda"
+   ],
+   "description": "Polish engineer and refugee (later Swami Bharatananda) who compiled Maharshi's Gospel."
+  },
+  {
+   "name": "Frank H. Humphreys",
+   "category": "devotee",
+   "match": [
+    "Humphreys"
+   ],
+   "description": "Assistant Superintendent of Police; the first Western devotee, who met Bhagavan at Virupaksha Cave in 1911."
+  },
+  {
+   "name": "Ramanatha Brahmachari",
+   "category": "devotee",
+   "match": [
+    "Ramanatha Brahmachari",
+    "Ramanatha Brahmachary"
+   ],
+   "description": "Innocent and intensely devout young brahmachari who served the sadhus at Palakottu and Sri Ramanasramam; his childlike devotion was deeply loved by Bhagavan."
+  },
+  {
+   "name": "Uddandi Nayanar",
+   "category": "devotee",
+   "match": [
+    "Uddandi"
+   ],
+   "description": "Ascetic who became Bhagavan's very first attendant in his early days at the Mangai Pillayar Temple and Gurumurtham."
+  },
+  {
+   "name": "Venkataramana Naicker",
+   "category": "devotee",
+   "match": [
+    "Venkataramana Naicker",
+    "Venkatarama Naicker"
+   ],
+   "description": "Owner of the mango grove near Gurumurtham who offered it as a quiet retreat to young Brahmana Swami in 1898."
+  },
+  {
+   "name": "Gambhiram Seshayya",
+   "category": "devotee",
+   "match": [
+    "Gambhiram",
+    "Seshayya"
+   ],
+   "description": "Municipal overseer and devout Rama-bhakta who brought yoga texts to Virupaksha Cave; Bhagavan's written answers to his questions were compiled as Vichara Sangraham (Self-Enquiry)."
+  },
+  {
+   "name": "M. Sivaprakasam Pillai",
+   "category": "devotee",
+   "match": [
+    "Sivaprakasam Pillai",
+    "Sivaprakasam"
+   ],
+   "description": "Philosophy graduate and revenue officer whose questions, answered by Bhagavan at Virupaksha Cave in 1902, became Nan Yar? (Who Am I?)."
+  },
+  {
+   "name": "Ayyaswami",
+   "category": "devotee",
+   "match": [
+    "Ayyaswami",
+    "Ayya Swami"
+   ],
+   "description": "Malayali sadhu renowned for selfless service at Virupaksha Cave; kept the cave premises and went into town for bhiksha without seeking recognition."
+  },
+  {
+   "name": "Kandaswami",
+   "category": "devotee",
+   "match": [
+    "Kandaswami",
+    "Kandaswamy"
+   ],
+   "description": "Devoted sadhu who cleared the thorny slope and built the structure on Arunachala that became Skandasramam, named after him."
+  },
+  {
+   "name": "Sama Iyer",
+   "category": "devotee",
+   "match": [
+    "Sama Iyer",
+    "Madhavananda"
+   ],
+   "description": "Early cook (later Swami Madhavananda) at Skandasramam and Sri Ramanasramam who prepared the morning meals with great dedication."
+  },
+  {
+   "name": "Manavasi Ramaswami Iyer",
+   "category": "devotee",
+   "match": [
+    "Ramaswami Iyer",
+    "Ramaswamy Iyer"
+   ],
+   "description": "Public Works supervisor who visited Virupaksha Cave in 1908 and asked Bhagavan for guidance, receiving the instruction to find out who the 'I' is."
+  },
+  {
+   "name": "Santammal",
+   "category": "devotee",
+   "match": [
+    "Santammal",
+    "Santhammal",
+    "Santhamma",
+    "Shantamma"
+   ],
+   "description": "Devout widow from Ramanathapuram who came in 1927 seeking freedom from mental distress and cooked in the Ashram kitchen without remuneration, receiving direct guidance from Bhagavan; her reminiscences are in Ramana Smriti."
+  },
+  {
+   "name": "Varanasi Subbulakshmi Ammal",
+   "category": "devotee",
+   "match": [
+    "Subbulakshmi Ammal",
+    "Subbalakshmi Ammal",
+    "Subbalakshmamma",
+    "Subhalakshmiamma"
+   ],
+   "description": "Widowed devotee from Nellore who served in the Ashram kitchen; there Bhagavan told her: \"To remain without thinking 'this is Atma' and 'that is Atma' is itself Atma.\""
+  },
+  {
+   "name": "Sampurnammal",
+   "category": "devotee",
+   "match": [
+    "Sampurnammal",
+    "Sampurnamma"
+   ],
+   "description": "Widowed devotee who arrived in 1932 and served for years in the Ashram kitchen, where Bhagavan trained her in cooking and gave her a copy of Nan Yar? (Who Am I?)."
+  },
+  {
+   "name": "Ramaswami Pillai",
+   "category": "devotee",
+   "match": [
+    "Ramaswami Pillai",
+    "Ramaswamy Pillai"
+   ],
+   "description": "Devotee who came as a youth in 1911 and served Bhagavan through physical labour, including chiselling stone steps up the hill, and devotional singing."
+  },
+  {
+   "name": "G.V. Subbaramayya",
+   "category": "devotee",
+   "match": [
+    "Subbaramayya",
+    "Subbaramiah",
+    "Subbaramaiah"
+   ],
+   "description": "Professor of English from Andhra Pradesh and close devotee; translated Bhagavan's works into Telugu; author of Sri Ramana Reminiscences."
+  },
+  {
+   "name": "T.R. Kanakammal",
+   "category": "devotee",
+   "match": [
+    "Kanakammal",
+    "Kanakamma"
+   ],
+   "description": "Lady inmate who lived in Ramana Nagar from 1946, served Muruganar in his later years, and recorded her reminiscences in Cherished Memories."
+  },
+  {
+   "name": "T.P. Ramachandra Iyer",
+   "category": "devotee",
+   "match": [
+    "Ramachandra Iyer",
+    "Ramachandra Ayyar"
+   ],
+   "description": "Lawyer and attendant who served Bhagavan closely in his later years, helping during medical treatment and daily activities."
+  },
+  {
+   "name": "Achutadasa",
+   "category": "devotee",
+   "match": [
+    "Achutadasa",
+    "Achyutadasa"
+   ],
+   "description": "Tamil Vedantic poet-saint who visited young Brahmana Swami at Gurumurtham, sang ecstatic songs, and warned his disciples not to touch the \"big flame\"."
+  },
+  {
+   "name": "Subbarayan the barber",
+   "category": "devotee",
+   "match": [
+    "Subbarayan"
+   ],
+   "description": "Local barber of Tiruvannamalai who served Bhagavan with great reverence from Gurumurtham days."
+  },
+  {
+   "name": "Rangaswami Gounder",
+   "category": "devotee",
+   "match": [
+    "Rangaswami Gounder",
+    "Pudupalayamswami Gounder"
+   ],
+   "description": "Philanthropic devotee from Pollachi who bought land next to Palakottu and sold it at cost to householder devotees, founding Sri Ramana Nagar."
+  },
+  {
+   "name": "Gajanana Sharma",
+   "category": "devotee",
+   "match": [
+    "Gajanana",
+    "Daivarata",
+    "Daivaratha"
+   ],
+   "description": "Vedic scholar from Gokarna (Daivarata), disciple of Ganapati Muni, who composed Vibhaktyashtakam in praise of Bhagavan."
+  },
+  {
+   "name": "N. Balarama Reddy",
+   "category": "devotee",
+   "match": [
+    "Balarama Reddy",
+    "Balarama Reddiar",
+    "Balarama Reddi",
+    "Balaram Reddy"
+   ],
+   "description": "Landowner from Uttukuru (Andhra Pradesh) and long-time inmate who lived at Palakottu/Ramana Nagar; financed Ashram works such as the stone culvert on the Skandasramam path; author of My Reminiscences."
+  },
+  {
+   "name": "Krishna Bhikshu",
+   "category": "devotee",
+   "match": [
+    "Krishna Bhikshu",
+    "Krishnabhikshu",
+    "Oruganti Venkata Krishnayya",
+    "Voruganti Krishnayya"
+   ],
+   "description": "Lawyer, government official and devout inmate; author of the authoritative Telugu biography Sri Ramana Leela (1936); brother of Oruganti Venkatesa Sarma."
+  },
+  {
+   "name": "Yogi Ramaiah",
+   "category": "devotee",
+   "match": [
+    "Yogi Ramaiah",
+    "Yogi Ramiah",
+    "Rama Yogi"
+   ],
+   "description": "Landed proprietor from Nellore who practised intense pranayama, silence and tapas; Bhagavan translated Upadesa Saram and Ulladu Narpadu into Telugu for him."
+  },
+  {
+   "name": "Arunachala Bhakta Bhagawatha",
+   "category": "devotee",
+   "match": [
+    "Arunachala Bhakta Bhagawatha",
+    "Arunachala Bhakta Bhagawata"
+   ],
+   "description": "Devotee who experienced Bhagavan's presence in 1941, went to America and founded the Arunachala Ashrama in New York and Nova Scotia."
+  },
+  {
+   "name": "Dilip Kumar Roy",
+   "category": "devotee",
+   "match": [
+    "Dilip Kumar Roy",
+    "Dilip Kumar"
+   ],
+   "description": "Renowned musician, poet and disciple of Sri Aurobindo who visited Sri Ramanasramam; his tributes are recorded in Ramana Smriti."
+  },
+  {
+   "name": "Sri Krishna Prem",
+   "category": "devotee",
+   "match": [
+    "Krishna Prem",
+    "Krishnaprem",
+    "Ronald Nixon"
+   ],
+   "description": "British-born academic (Ronald Nixon) who became a Vaishnava monk at Almora; visited Sri Ramanasramam and spoke with deep reverence of Bhagavan's grace."
+  },
+  {
+   "name": "C.R. Pattabhi Raman",
+   "category": "devotee",
+   "match": [
+    "Pattabhi Raman"
+   ],
+   "description": "Senior advocate, son of Sir C.P. Ramaswami Aiyar; visited Bhagavan in the 1930s with the Maharaja of Travancore; contributor to Ramana Smriti."
+  },
+  {
+   "name": "Dr. T.N. Krishnaswami",
+   "category": "devotee",
+   "match": [
+    "T.N. Krishnaswami",
+    "T. N. Krishnaswami"
+   ],
+   "description": "Madras physician and photographer who took iconic photographs of Bhagavan."
+  },
+  {
+   "name": "N.N. Rajan",
+   "category": "devotee",
+   "match": [
+    "N.N. Rajan",
+    "N. N. Rajan"
+   ],
+   "description": "Devotee and chronicler; author of The Bloom of Inner Glory."
+  },
+  {
+   "name": "K.K. Nambiar",
+   "category": "devotee",
+   "match": [
+    "Nambiar"
+   ],
+   "description": "Chief Engineer of Madras State and intimate devotee; author of The Guiding Presence of Sri Ramana."
+  },
+  {
+   "name": "Amritananda Yati",
+   "category": "devotee",
+   "match": [
+    "Amritananda Yati",
+    "Amrithanatha Yatindra",
+    "Amritanatha Yatindra"
+   ],
+   "description": "Keralite ascetic who asked Bhagavan in verse whether he was Hari, Siva or Subrahmanya, eliciting Bhagavan's written reply that Arunachala Ramana is the Paramatman."
+  },
+  {
+   "name": "Ramanananda Swarnagiri",
+   "category": "devotee",
+   "match": [
+    "Swarnagiri"
+   ],
+   "description": "Devotee (K.S. Narayanaswami Aiyer) who visited Bhagavan between 1934 and 1936; author of Crumbs from His Table."
+  },
+  {
+   "name": "Oruganti Venkatesa Sarma",
+   "category": "devotee",
+   "match": [
+    "Venkatesa Sarma"
+   ],
+   "description": "Brother of Krishna Bhikshu; author of Sri Ramana Charitamrit, the biography of Bhagavan in Hindi."
+  },
+  {
+   "name": "Chaganlal V. Yogi",
+   "category": "devotee",
+   "match": [
+    "Chaganlal Yogi",
+    "Chhaganlal Yogi",
+    "Chaganlal V. Yogi",
+    "Chhaganlal V. Yogi"
+   ],
+   "description": "Gujarati devotee from Bombay; author of the poem The Song of Slavery, sent to Bhagavan in 1944."
+  },
+  {
+   "name": "T.S. Rajagopala Iyer",
+   "category": "devotee",
+   "match": [
+    "Rajagopala Iyer",
+    "Thangammal"
+   ],
+   "description": "Devotee who, with his wife Thangammal, served Bhagavan; parents of Sarada."
+  },
+  {
+   "name": "Jataswami",
+   "category": "devotee",
+   "match": [
+    "Jataswami",
+    "Jada Swami",
+    "Balanandaswami",
+    "Balananda"
+   ],
+   "description": "Jataswami and Balanandaswami were ascetics living on Arunachala in the Virupaksha days who tested or interacted with young Brahmana Swami."
+  },
+  {
+   "name": "Telugu Sukti Sudha translators",
+   "category": "devotee",
+   "match": [
+    "Narasimha Rao",
+    "Venkatakrishnayya",
+    "Seshu Reddi"
+   ],
+   "description": "G.L. Narasimha Rao, V. Venkatakrishnayya and Ponaka Seshu Reddi: Telugu scholars who worked with Bhagavan to render Ulladu Narpadu and its Supplement into Telugu verse (Sukti Sudha)."
+  },
+  {
+   "name": "Sri Adi Sankaracharya",
+   "category": "saint",
+   "match": [
+    "Adi Sankaracharya",
+    "Adi Sankara",
+    "Sankaracharya",
+    "Sankara",
+    "Shankaracharya",
+    "Shankara"
+   ],
+   "description": "8th-century philosopher-saint who consolidated Advaita Vedanta; author of Vivekachudamani, Atma Bodha and Dakshinamurti Stotram, which Bhagavan translated into Tamil."
+  },
+  {
+   "name": "Sri Chandrasekharendra Saraswati",
+   "category": "saint",
+   "match": [
+    "Chandrasekharendra Saraswati",
+    "Chandrasekharendra",
+    "Paramacharya",
+    "Sankaracharya of Kanchi",
+    "Shankaracharya of Kanchi",
+    "Sankaracharya of the Kanchi",
+    "Kanchi Kamakoti",
+    "Kamakoti Peetam",
+    "Kamakoti Peetham",
+    "Kamakoti Peeta",
+    "Kamakotipeetam",
+    "Sankaracharya of Kamakotipeetam",
+    "Sankaracharya of Kamakoti",
+    "the Sankaracharya of Kanchi",
+    "the Shankaracharya of Kanchi",
+    "the Sankaracharya of the Kanchi",
+    "the Sankaracharya of Kamakotipeetam",
+    "the Sankaracharya of Kamakoti"
+   ],
+   "description": "The Shankaracharya (pontiff) of the Kanchi Kamakoti Peetham, revered as the Paramacharya; a contemporary of Bhagavan who directed Paul Brunton to him in 1931. Not Sri Adi Sankaracharya, the 8th-century founder of the Advaita tradition."
+  },
+  {
+   "name": "Sri Narasimha Bharati",
+   "category": "saint",
+   "match": [
+    "Narasimha Bharati",
+    "Sankaracharya of Sringeri",
+    "Shankaracharya of Sringeri",
+    "Pontiff of Sringeri",
+    "the Sankaracharya of Sringeri",
+    "the Shankaracharya of Sringeri"
+   ],
+   "description": "Pontiff (Shankaracharya) of the Sringeri Mutt and a renowned jnani, who called Bhagavan 'the Bala Swamy' and directed his disciples to have Bhagavan's darshan. Not Sri Adi Sankaracharya, the 8th-century founder of the Advaita tradition."
+  },
+  {
+   "name": "a Shankaracharya (pontiff of a Shankara mutt)",
+   "category": "saint",
+   "match": [
+    "the Sankaracharya",
+    "the Shankaracharya",
+    "Sankaracharyas",
+    "Shankaracharyas",
+    "Sankaracharya of Puri",
+    "Shankaracharya of Puri",
+    "the Sankaracharya of Puri",
+    "the Shankaracharya of Puri",
+    "Sankaracharya of the Govardhana",
+    "the Sankaracharya of the Govardhana",
+    "Govardhana Mutt"
+   ],
+   "description": "'The Sankaracharya' is the title of the pontiff of a mutt founded in Sri Adi Sankaracharya's line (Sringeri, Kanchi, Puri's Govardhana Mutt and others); several visited or revered Bhagavan, the Puri pontiff in 1948. Not Sri Adi Sankaracharya himself."
+  },
+  {
+   "name": "Manikkavachakar",
+   "category": "saint",
+   "match": [
+    "Manikkavachakar",
+    "Manickavachakar",
+    "Manikkavasagar",
+    "Vadavurar"
+   ],
+   "description": "9th-century Saivite saint; author of Tiruvachakam and Tiruvembavai; praised by Bhagavan for his ecstatic devotion and ego-dissolution."
+  },
+  {
+   "name": "Tirujnanasambandar",
+   "category": "saint",
+   "match": [
+    "Sambandar",
+    "Jnanasambandar",
+    "Tirujnanasambandar",
+    "Gnanasambandar"
+   ],
+   "description": "7th-century Saivite child-saint, one of the three Tevaram poets; sang hymns after drinking divine milk given by Parvati."
+  },
+  {
+   "name": "Appar",
+   "category": "saint",
+   "match": [
+    "Appar",
+    "Tirunavukkarasu",
+    "Tirunavukkarasar"
+   ],
+   "description": "7th-century Saivite saint, one of the three Tevaram poets and elder contemporary of Sambandar; famed for humble service (Dasa-marga)."
+  },
+  {
+   "name": "Sundaramurthi",
+   "category": "saint",
+   "match": [
+    "Sundaramurthi",
+    "Sundaramurti",
+    "Sundaramurthy",
+    "Sundarar"
+   ],
+   "description": "8th-century Saivite saint, one of the three Tevaram poets, who approached Lord Siva as an intimate friend (Sakha-marga)."
+  },
+  {
+   "name": "Arunagirinathar",
+   "category": "saint",
+   "match": [
+    "Arunagirinathar",
+    "Arunagirinatha"
+   ],
+   "description": "15th-century Tamil poet-saint who composed Tiruppugazh in praise of Lord Murugan at Tiruvannamalai; saved by Murugan when he leapt from the temple tower."
+  },
+  {
+   "name": "Tayumanavar",
+   "category": "saint",
+   "match": [
+    "Tayumanavar",
+    "Thayumanavar"
+   ],
+   "description": "18th-century Tamil Vedantic poet-saint often quoted by Bhagavan on Silence (Mouna) and Being."
+  },
+  {
+   "name": "Old Hall",
+   "category": "building",
+   "match": [
+    "Old Hall"
+   ],
+   "description": "The original tiled-roof hall at Sri Ramanasramam where Bhagavan lived, slept, received visitors and gave silent darshan for decades."
+  },
+  {
+   "name": "Matrubhuteswara Temple",
+   "category": "building",
+   "match": [
+    "Matrubhuteswara Temple",
+    "Mother's Temple",
+    "Mother's Shrine"
+   ],
+   "description": "The stone temple built over the samadhi of Mother Alagammal at Sri Ramanasramam; consecrated at the Maha Kumbhabhishekam of March 1949."
+  },
+  {
+   "name": "Bhagavan's Samadhi Shrine",
+   "category": "building",
+   "match": [
+    "Samadhi Hall",
+    "Ramaneswara Mahalingam"
+   ],
+   "description": "The shrine housing Sri Ramana Maharshi's samadhi (Sri Ramaneswara Mahalingam), where daily Veda Parayana and pujas are held."
+  },
+  {
+   "name": "Gosala",
+   "category": "building",
+   "match": [
+    "Gosala",
+    "Goshala",
+    "Cowshed"
+   ],
+   "description": "The granite cowshed at Sri Ramanasramam built to house Cow Lakshmi and her progeny."
+  },
+  {
+   "name": "Jubilee Hall",
+   "category": "building",
+   "match": [
+    "Jubilee Hall",
+    "Jubilee Pandal"
+   ],
+   "description": "The large thatched hall built to accommodate visitors for the 1946 Golden Jubilee of Bhagavan's arrival at Tiruvannamalai."
+  },
+  {
+   "name": "Veda Patasala",
+   "category": "building",
+   "match": [
+    "Veda Patasala",
+    "Vedapatasala",
+    "Patasala"
+   ],
+   "description": "The Vedic school within Sri Ramanasramam that trains boys in oral Veda recitation."
+  },
+  {
+   "name": "Morvi Guest House",
+   "category": "building",
+   "match": [
+    "Morvi Guest House",
+    "Morvi"
+   ],
+   "description": "Guest accommodation built across the road from Sri Ramanasramam by the Maharaja of Morvi."
+  },
+  {
+   "name": "Palakottu",
+   "category": "place",
+   "match": [
+    "Palakottu",
+    "Palakothu"
+   ],
+   "description": "A garden colony and sacred tank next to Sri Ramanasramam where sadhus, poets and devotees (Paul Brunton, S.S. Cohen, Muruganar and others) built huts."
+  },
+  {
+   "name": "Arunachaleswara Temple",
+   "category": "temple",
+   "match": [
+    "Arunachaleswara Temple",
+    "Arunachaleswarar Temple",
+    "Big Temple",
+    "Great Temple",
+    "Rajagopuram"
+   ],
+   "description": "The ancient Saivite temple complex of Tiruvannamalai at the eastern foot of Arunachala, with its 217-foot Rajagopuram."
+  },
+  {
+   "name": "Patalalingam",
+   "category": "temple",
+   "match": [
+    "Patalalingam",
+    "Pathala Lingam",
+    "Patala Lingam"
+   ],
+   "description": "The underground vault in the Thousand Pillars Mandapam of the Arunachaleswara Temple where young Ramana sat absorbed in the Self while insects bit his legs."
+  },
+  {
+   "name": "Thousand Pillars Mandapam",
+   "category": "temple",
+   "match": [
+    "Thousand Pillars Mandapam",
+    "Thousand Pillared Hall",
+    "Thousand Pillared Mandapam",
+    "Thousand-pillared Mandapam"
+   ],
+   "description": "The large pillared hall inside the first enclosure of the Arunachaleswara Temple."
+  },
+  {
+   "name": "Virupaksha Cave",
+   "category": "place",
+   "match": [
+    "Virupaksha Cave",
+    "Virupakshi Cave"
+   ],
+   "description": "The Om-shaped cave on the eastern slope of Arunachala where Bhagavan lived for 17 years (1899-1916)."
+  },
+  {
+   "name": "Skandasramam",
+   "category": "place",
+   "match": [
+    "Skandasramam",
+    "Skandashram",
+    "Skandashramam",
+    "Skandasram"
+   ],
+   "description": "The hermitage built by Kandaswami higher up Arunachala, where Bhagavan lived with his Mother from 1916 to 1922."
+  },
+  {
+   "name": "Mango Tree Cave",
+   "category": "place",
+   "match": [
+    "Mango Tree Cave",
+    "Mango Cave"
+   ],
+   "description": "Cave beside Mulaipal Tirtha on Arunachala used by Bhagavan as a summer retreat."
+  },
+  {
+   "name": "Guha Namasivaya Temple",
+   "category": "temple",
+   "match": [
+    "Guha Namasivaya",
+    "Guhai Namasivaya",
+    "Guhanamasivaya",
+    "Guhanamassivaya"
+   ],
+   "description": "Shrine and cave on Arunachala above the Big Temple, associated with the Virasaiva saint Guha Namasivaya."
+  },
+  {
+   "name": "Pavazhakkunru",
+   "category": "place",
+   "match": [
+    "Pavazhakkunru",
+    "Pavalakkunru",
+    "Pavalakunru",
+    "Coral Hillock"
+   ],
+   "description": "An eastern spur of Arunachala where Bhagavan stayed when his mother first came to find him in 1898."
+  },
+  {
+   "name": "Pachaiamman Kovil",
+   "category": "temple",
+   "match": [
+    "Pachaiamman"
+   ],
+   "description": "Ancient Devi shrine on the eastern side of Arunachala where Bhagavan stayed during the plague epidemics of 1905 and 1908."
+  },
+  {
+   "name": "Adi Annamalai Temple",
+   "category": "temple",
+   "match": [
+    "Adi Annamalai",
+    "Aadi Annamalai",
+    "Adi-Annamalai"
+   ],
+   "description": "Ancient Siva temple on the western side of Arunachala, behind the hill."
+  },
+  {
+   "name": "Ashta-Dik Lingams",
+   "category": "temple",
+   "match": [
+    "Ashta-Dik Lingams",
+    "Ashta Lingams",
+    "Ashtalingam",
+    "Eight Lingas",
+    "Ashta Lingam"
+   ],
+   "description": "The eight directional shrines (Indra, Agni, Yama, Nirruthi, Varuna, Vayu, Kubera, Esanya) along the 14-km Giripradakshina path."
+  },
+  {
+   "name": "Cow Lakshmi",
+   "category": "animal",
+   "match": [
+    "Cow Lakshmi",
+    "Gomatha Lakshmi",
+    "Lakshmi"
+   ],
+   "description": "In Ashram accounts, Lakshmi usually means Cow Lakshmi, the devotee cow who attained Liberation (Vimukti) under Bhagavan's hands on June 18, 1948 and was buried in a samadhi with a memorial verse by Bhagavan. Lakshmi is also the goddess, consort of Vishnu."
+  },
+  {
+   "name": "Nondi",
+   "category": "animal",
+   "match": [
+    "Nondi",
+    "Nondipaiyan"
+   ],
+   "description": "A lame monkey on Arunachala cared for, guided and protected by Bhagavan."
+  },
+  {
+   "name": "Jackie",
+   "category": "animal",
+   "match": [
+    "Jackie"
+   ],
+   "description": "Ashram dog who lived in quiet absorption around Bhagavan; given a samadhi burial in the Ashram."
+  },
+  {
+   "name": "Valli",
+   "category": "animal",
+   "match": [
+    "Valli"
+   ],
+   "description": "In Ashram accounts, Valli is the deer cared for at Sri Ramanasramam and buried alongside Cow Lakshmi and Jackie. Valli is also the consort of Lord Subrahmanya (Murugan)."
+  },
+  {
+   "name": "Madhava, the white peacock",
+   "category": "animal",
+   "match": [
+    "White Peacock"
+   ],
+   "description": "A white peacock from Baroda that lived at the Ashram, danced in Bhagavan's hall and sat absorbed in his presence."
+  },
+  {
+   "name": "Advent at Arunachala",
+   "category": "event",
+   "match": [
+    "Advent"
+   ],
+   "description": "September 1, 1896: the arrival of 16-year-old Venkataraman (Bhagavan) at Tiruvannamalai after his death experience in Madurai."
+  },
+  {
+   "name": "Golden Jubilee",
+   "category": "event",
+   "match": [
+    "Golden Jubilee"
+   ],
+   "description": "September 1, 1946: the 50th anniversary celebration of Bhagavan's arrival at Tiruvannamalai, held in the Jubilee Hall."
+  },
+  {
+   "name": "Mother's Mahapuja",
+   "category": "event",
+   "match": [
+    "Mahapuja",
+    "Maha Puja"
+   ],
+   "description": "Annual worship on the anniversary of Mother Alagammal's Liberation at Skandasramam (May 19, 1922), held at her samadhi shrine."
+  },
+  {
+   "name": "Maha Kumbhabhishekam of 1949",
+   "category": "event",
+   "match": [
+    "Maha Kumbhabhishekam",
+    "Mahakumbhabhishekam"
+   ],
+   "description": "March 14-17, 1949: the four-day consecration of the Matrubhuteswara Temple over Mother's samadhi, attended by the Shankaracharya of Puri and thousands of devotees."
+  },
+  {
+   "name": "Jayanthi",
+   "category": "event",
+   "match": [
+    "Jayanthi",
+    "Jayanti"
+   ],
+   "description": "Bhagavan's birthday, observed each December-January under the star Punarvasu with Veda recitation, poor feeding and thousands of devotees."
+  },
+  {
+   "name": "Karthigai Deepam",
+   "category": "event",
+   "match": [
+    "Karthigai Deepam",
+    "Kartikai Deepam",
+    "Karthikai Deepam",
+    "Kartigai Deepam",
+    "Deepam festival"
+   ],
+   "description": "The 10-day festival each November-December culminating in the lighting of the holy beacon on top of Arunachala."
+  },
+  {
+   "name": "Mrs. Eleanor Pauline Noye",
+   "category": "devotee",
+   "match": [
+    "Mrs. Noye",
+    "Mrs Noye",
+    "Noye",
+    "Eleanor Pauline Noye"
+   ],
+   "description": "An American devotee; when she wept on leaving, Bhagavan consoled her: \"Why do you weep? I am with you wherever you go.\""
+  },
+  {
+   "name": "Miss Merston",
+   "category": "devotee",
+   "match": [
+    "Ethel Merston",
+    "Miss Merston",
+    "Merston"
+   ],
+   "description": "A Western devotee who thought thoughts came from the back of her head; Bhagavan told her to \"dive into the heart\"."
+  },
+  {
+   "name": "Miss Howes",
+   "category": "devotee",
+   "match": [
+    "Miss Howes",
+    "Howes"
+   ],
+   "description": "A Western devotee who, after reading Paul Brunton's A Search in Secret India, could come to the Ashram only after the Mahasamadhi; her return to India came easily, \"in the hands of Bhagavan\"."
+  },
+  {
+   "name": "Avvaiyar",
+   "category": "saint",
+   "match": [
+    "Avvaiyar",
+    "Auvaiyar",
+    "Avvai"
+   ],
+   "description": "Ancient Tamil poetess; Bhagavan parodied her verse on the stomach as the stomach's complaint against the ego."
+  },
+  {
+   "name": "Ammani Ammal",
+   "category": "devotee",
+   "match": [
+    "Ammani Ammal"
+   ],
+   "description": "An old devotee; narrating her death, Bhagavan was so moved by her devotion that he shed tears."
+  },
+  {
+   "name": "St. Theresa",
+   "category": "saint",
+   "match": [
+    "St. Theresa",
+    "St Theresa",
+    "Saint Theresa",
+    "St. Teresa",
+    "Saint Teresa"
+   ],
+   "description": "Christian saint whose visions of the Madonna Bhagavan discussed: such visions are \"as real as your own reality\", a vision of the Self objectified."
+  },
+  {
+   "name": "Mrs. Dhar",
+   "category": "devotee",
+   "match": [
+    "Mrs. Dhar",
+    "Mrs Dhar"
+   ],
+   "description": "A visitor depressed because illness kept her from meditating; Bhagavan told her: \"Why are you so much attached to this body? Let it go.\""
+  },
+  {
+   "name": "Pascaline Mallet",
+   "category": "devotee",
+   "match": [
+    "Pascaline Mallet",
+    "Pascaline"
+   ],
+   "description": "French devotee, author of Turn Eastwards, who wrote of Bhagavan's presence as an \"ocean of bliss\"."
+  },
+  {
+   "name": "Anandammal",
+   "category": "devotee",
+   "match": [
+    "Anandammal"
+   ],
+   "description": "One of Bhagavan's earliest women devotees, from the Virupaksha Cave days; married against her wish, she kept to her practice and later lived in a hut in Ramananagar. Her life is told in T.R. Kanakammal's Cherished Memories."
+  },
+  {
+   "name": "Lalita (daughter of G.V. Subbaramayya)",
+   "category": "family",
+   "match": [
+    "Lalita (daughter of G.V. Subbaramayya)"
+   ],
+   "description": "G.V. Subbaramayya's young daughter; as a five-year-old she asked Bhagavan his name, and he answered \"Don't you know ME?\"."
+  },
+  {
+   "name": "Janaki (a college student devotee)",
+   "category": "devotee",
+   "match": [
+    "Janaki (a college student devotee)"
+   ],
+   "description": "A first-year college student who asked how to study while remembering God's name; the advice was \"Give the mind to studies and the heart to God\"."
+  },
+  {
+   "name": "Meenakshi (Bhagavan's cousin)",
+   "category": "family",
+   "match": [
+    "Meenakshi (Bhagavan's cousin)",
+    "cousin Meenakshi"
+   ],
+   "description": "Bhagavan's cousin, to whom he appeared and whom he touched at the moment of her death in Manamadurai."
+  },
+  {
+   "name": "Gautama Rishi",
+   "category": "saint",
+   "match": [
+    "Gautama Rishi",
+    "sage Gautama",
+    "Gautama Maharshi",
+    "Gautama Ashram"
+   ],
+   "description": "Ancient sage of the Arunachala Puranam whose ashram stood at the foot of Arunachala, where Goddess Parvati did penance; a saint of Arunachala from earlier centuries, not a devotee of Sri Ramana Maharshi."
+  },
+  {
+   "name": "Guru Namasivaya",
+   "category": "saint",
+   "match": [
+    "Guru Namashivayar",
+    "Guru Namasivayar",
+    "Guru Namasivaya",
+    "Guru Namashivaya"
+   ],
+   "description": "Virasaiva saint of Arunachala; a saint of Arunachala from earlier centuries, not a devotee of Sri Ramana Maharshi."
+  },
+  {
+   "name": "Isanya Desikar",
+   "category": "saint",
+   "match": [
+    "Isanya Desikar",
+    "Isanya Desika",
+    "Isanya Gnana Desikar",
+    "Desikar Mana"
+   ],
+   "description": "Saint of Arunachala; a saint of Arunachala from earlier centuries, not a devotee of Sri Ramana Maharshi."
+  },
+  {
+   "name": "Virupaksha Devar",
+   "category": "saint",
+   "match": [
+    "Virupaksha Devar",
+    "Virupakshadeva",
+    "Virupaksha Deva"
+   ],
+   "description": "Virasaiva saint who settled on Arunachala centuries ago; Virupaksha Cave, where Bhagavan later lived, holds his samadhi; a saint of Arunachala from earlier centuries, not a devotee of Sri Ramana Maharshi."
+  },
+  {
+   "name": "Venkateswara Iyer",
+   "category": "family",
+   "match": [
+    "Venkateswara Iyer",
+    "Venkateswara Ayyar"
+   ],
+   "description": "Sri Ramana Maharshi's paternal uncle, elder brother of his father Sundaram Iyer, who renounced the world and lived as a renunciate at Chidambaram. Not Sri Ramana himself, whose boyhood name was Venkataraman."
+  },
+  {
+   "name": "Swami Yogananda",
+   "category": "devotee",
+   "match": [
+    "Yogananda",
+    "Swami Yogananda",
+    "Paramahansa Yogananda"
+   ],
+   "description": "Swami with a large following in America who visited Bhagavan with four others (Talks with Sri Ramana Maharshi, Talk 106) and took cine pictures of him."
+  },
+  {
+   "name": "W. Y. Evans-Wentz",
+   "category": "devotee",
+   "match": [
+    "Evans-Wentz",
+    "Evans Wentz"
+   ],
+   "description": "Oxford research scholar and writer on Tibetan Yoga who visited Bhagavan with a letter of introduction from Paul Brunton; his questions are recorded in Talks with Sri Ramana Maharshi (Talks 17-23)."
+  },
+  {
+   "name": "Ella Maillart",
+   "category": "devotee",
+   "match": [
+    "Ella Maillart",
+    "Maillart"
+   ],
+   "description": "Visitor who stayed at the Ashram; her questions to Bhagavan are recorded in S.S. Cohen's Guru Ramana, and she wrote for the Golden Jubilee Souvenir."
+  },
+  {
+   "name": "Sadhu Om",
+   "category": "devotee",
+   "match": [
+    "Sadhu Om",
+    "Sri Sadhu Om"
+   ],
+   "description": "Devotee-author of The Path of Sri Ramana (Parts One and Two) and A Summary of the Life and Teachings of Sri Ramana."
+  },
+  {
+   "name": "Swami Pranavananda",
+   "category": "devotee",
+   "match": [
+    "Pranavananda",
+    "Swami Pranavananda"
+   ],
+   "description": "Devotee at whose request Kavyakantha Ganapati Muni composed the Sri Ramana Gita; translated Vichara Sangraha into Telugu; passed away in Vellore in 1969."
+  }
+ ]
+}

@@ -1,0 +1,462 @@
+<!-- ═══ Header ═══ -->
+<header class="chat-header">
+  <img src="assets/om-namo-bhagavate-sri-ramanaya.gif" alt="Om Namo Bhagavate Sri Ramanaya" class="header-logo-img" />
+  <h1 class="header-title">Atmic Acharya
+    <span class="header-subtitle">An AI assistant that educates on the teachings of Bhagavan Sri Ramana Maharshi.</span>
+  </h1>
+</header>
+
+<!-- ═══ Chat / Published tabs ═══ -->
+<nav class="view-tabs" role="tablist" aria-label="Chat or published conversations">
+  <button class="view-tab" role="tab" [class.is-active]="view === 'chat'"
+          [attr.aria-selected]="view === 'chat'" [disabled]="busy" (click)="showChat()">
+    <i class="bi bi-chat-left-dots"></i> Chat
+  </button>
+  <button class="view-tab" role="tab" [class.is-active]="view === 'published'"
+          [attr.aria-selected]="view === 'published'" [disabled]="busy" (click)="showPublished()">
+    <i class="bi bi-journal-check"></i> Published
+  </button>
+</nav>
+
+<!-- ═══ Three-Panel Layout ═══ -->
+<main class="chat-layout" [class.help-collapsed]="helpCollapsed" [class.tools-collapsed]="toolsCollapsed">
+
+  <!-- Left panel: where the conversation stands, and what you can do with it.
+       Collapses to an icon rail so the conversation can have the width. -->
+  <aside class="panel panel-tools" [class.is-collapsed]="toolsCollapsed">
+    <button class="tools-handle" [attr.aria-expanded]="!toolsCollapsed"
+            [title]="toolsCollapsed ? 'Expand' : 'Collapse'"
+            [attr.aria-label]="toolsCollapsed ? 'Expand the tools panel' : 'Collapse the tools panel'"
+            (click)="toggleTools()">
+      <i class="bi" [ngClass]="toolsCollapsed ? 'bi-chevron-double-right' : 'bi-chevron-double-left'"></i>
+    </button>
+
+    <div class="turn-counter" *ngIf="view === 'chat'">
+      <span class="turn-label">Turn</span>
+      <div class="turn-dots">
+        <span *ngFor="let d of turnDots; let i = index"
+              class="turn-dot"
+              [class.used]="i < currentTurn"
+              [class.active]="i === currentTurn && currentTurn < MAX_TURNS"></span>
+      </div>
+      <span class="turn-number">{{ currentTurn }} / {{ MAX_TURNS }}</span>
+    </div>
+
+    <button class="tool-btn" *ngIf="view === 'chat'" title="Start again"
+            [disabled]="busy" (click)="resetConversation()">
+      <i class="bi bi-plus-circle-dotted"></i><span class="tool-label">Start again</span>
+    </button>
+
+    <!-- Download: the only way to keep a conversation, in either view -->
+    <button class="tool-btn" title="Download"
+            [disabled]="busy || !canDownload" (click)="openDownload()">
+      <i class="bi bi-download"></i><span class="tool-label">Download</span>
+    </button>
+
+    <button class="tool-btn" title="Help" [class.is-on]="!helpCollapsed"
+            [disabled]="busy" (click)="toggleHelp()">
+      <i class="bi bi-question-circle"></i><span class="tool-label">Help</span>
+    </button>
+
+    <button class="tool-btn tool-leave" title="Leave" [disabled]="busy" (click)="requestLogout()">
+      <i class="bi bi-box-arrow-right"></i><span class="tool-label">Leave</span>
+    </button>
+  </aside>
+
+  <!-- ─── Published view ─────────────────────────────────────────── -->
+  <section class="panel panel-chat" *ngIf="view === 'published'">
+    <div class="history-banner">
+      <i class="bi bi-journal-check"></i>
+      <ng-container *ngIf="!viewingPublished">
+        Conversations checked by people who know the teachings &mdash; a fresh set every three months.
+      </ng-container>
+      <ng-container *ngIf="viewingPublished">
+        Published {{ viewingPublished.published_at }} &middot; reviewed by
+        <strong>{{ viewingPublished.reviewed_by }}</strong>
+      </ng-container>
+      <button *ngIf="viewingPublished" class="banner-close" (click)="closePublished()">All conversations</button>
+      <button class="banner-close" (click)="returnToChat()">Back to Chat</button>
+    </div>
+
+    <!-- The list of links -->
+    <div class="chat-timeline published-pane" *ngIf="!viewingPublished">
+      <ng-container *ngTemplateOutlet="publishedList"></ng-container>
+    </div>
+
+    <!-- One published conversation, read-only. No chat backdrop: that image is set
+         per chat session and the default would sit behind the text here. -->
+    <div class="chat-timeline no-backdrop" *ngIf="viewingPublished">
+      <ng-container *ngFor="let t of publishedTurns; trackBy: trackByIndex">
+        <div class="chat-bubble user">{{ t.question }}</div>
+        <div class="chat-bubble assistant">
+          <div *ngIf="t.quotes.length > 0" class="quotes-panel">
+            <div class="quotes-panel-header"><i class="bi bi-quote"></i> Quotes From Bhagavan/Muruganar:</div>
+            <div *ngFor="let q of t.quotes" class="quote-item">{{ q }}</div>
+          </div>
+          <div class="answer-text" [innerHTML]="t.html"></div>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+
+  <!-- ─── Chat view ──────────────────────────────────────────────── -->
+  <section class="panel panel-chat" *ngIf="view === 'chat'">
+    <div class="chat-timeline" #chatTimeline [style.--chat-bg]="chatBgUrl">
+      <div *ngFor="let msg of messages; let msgIdx = index; trackBy: trackByIndex"
+           [ngClass]="{
+             'chat-bubble': true,
+             'user': msg.role === 'user',
+             'assistant': msg.role === 'assistant'
+           }">
+
+        <!-- User message -->
+        <ng-container *ngIf="msg.role === 'user'">{{ msg.text }}</ng-container>
+
+        <!-- Assistant message -->
+        <ng-container *ngIf="msg.role === 'assistant'">
+          <!-- Citations panel — parsed from the backend's CITATIONS: header.
+               Rendered above the explanation to match the backend's
+               CITATIONS-then-EXPLANATION order. Each entry already reads as
+               `"text" (Source Book, Chapter)`, so it is not re-wrapped in
+               quotes here. -->
+          <div *ngIf="msg.notice" class="notice-banner"><i class="bi bi-info-circle"></i> {{ msg.notice }}</div>
+
+          <div *ngIf="msg.quotes && msg.quotes.length > 0" class="quotes-panel">
+            <div class="quotes-panel-header">
+              <i class="bi bi-quote"></i> {{ msg.quoteLabel || 'Quotes From Bhagavan/Muruganar:' }}
+            </div>
+            <ul class="quotes-list">
+              <li *ngFor="let q of msg.quotes" class="quote-item">
+                <i class="bi bi-chat-quote quote-icon"></i>
+                <span class="quote-text">{{ q }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div *ngIf="!msg.isOos && !msg.isSmalltalk" class="explanation-header">{{ msg.explanationHeader || 'Explanation:' }}</div>
+          <div class="answer-text" [innerHTML]="msg.html"></div>
+
+          <!-- Reliability badge (backend field). Standalone so it shows even with no sources. -->
+          <span *ngIf="msg.reliability && !msg.isOos" class="rel-badge rel-standalone"
+                [ngClass]="reliabilityClass(msg.reliability)">
+            {{ msg.reliability }}<ng-container *ngIf="msg.reliabilityScore !== undefined"> · {{ msg.reliabilityScore | number:'1.2-2' }}</ng-container>
+          </span>
+
+          <span *ngIf="msg.isOos" class="response-badge badge-oos">This topic is outside the scope of this application</span>
+
+          <!-- Feature 3: Sources toggle button -->
+          <div *ngIf="!msg.isOos && msg.chunks && msg.chunks.length > 0"
+               class="sources-toggle-row">
+            <button class="btn-sources-toggle" [disabled]="busy" (click)="toggleSources(msg)">
+              <i class="bi" [ngClass]="msg.showSources ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+              {{ msg.showSources ? 'Hide' : 'Show' }} sources
+              <span class="sources-count">({{ msg.chunks!.length }})</span>
+              <!-- Only when the backend sent no reliability label, which it does only for
+                   a fallback answer; those always carry confidence 0.0, so this is the
+                   lowest band by construction. The cut-offs stay on the server. -->
+              <span *ngIf="!msg.reliability && msg.confidence !== undefined"
+                    class="conf-badge conf-low">
+                Low confidence
+              </span>
+            </button>
+          </div>
+
+          <!-- Feature 3: Source chunks — source file and theme only, no RRF/collection -->
+          <div *ngIf="msg.showSources && msg.chunks && msg.chunks.length > 0"
+               class="sources-panel">
+            <div *ngFor="let chunk of msg.chunks; let ci = index"
+                 class="source-chunk"
+                 role="button" tabindex="0"
+                 (click)="viewingChunk = chunk"
+                 (keydown.enter)="viewingChunk = chunk"
+                 title="Read the full passage">
+              <div class="source-chunk-header">
+                <span class="source-num">{{ ci + 1 }}</span>
+                <span class="source-file">{{ chunk.source_label || chunk.source_file }}</span>
+                <span *ngIf="chunk.themes && chunk.themes.length"
+                      class="source-theme">{{ chunk.themes[0] }}</span>
+                <i class="bi bi-arrows-angle-expand source-open-icon"></i>
+              </div>
+              <p class="source-preview">{{ chunk.text | slice:0:180 }}{{ chunk.text.length > 180 ? '…' : '' }}</p>
+            </div>
+          </div>
+
+          <!-- Understood button -->
+          <button *ngIf="!msg.isOos && !msg.isSmalltalk && !archived && isLastAssistantMessage(msg) && !msg.understoodSent"
+                  class="btn-understood"
+                  [disabled]="busy"
+                  (click)="onUnderstood(msg)">
+            <i class="bi bi-check2-all"></i>
+            Understood
+          </button>
+        </ng-container>
+      </div>
+
+      <!-- Thinking indicator -->
+      <div *ngIf="loading" class="thinking-bubble">
+        <div class="thinking-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="thinking-label">Contemplating...</span>
+      </div>
+    </div>
+
+    <!-- Input area -->
+    <div class="chat-input-area">
+      <div *ngIf="warning" class="client-warning">{{ warning }}</div>
+      <form class="chat-form" (ngSubmit)="onSubmit()">
+        <div class="input-row">
+          <textarea
+            #queryInput
+            class="chat-textarea"
+            [(ngModel)]="query"
+            name="query"
+            (input)="onInput()"
+            (keydown.enter)="onEnter($any($event))"
+            [placeholder]="archived ? 'Conversation complete — start a new one' : 'Ask about the teachings...'"
+            [disabled]="archived || loading"
+            maxlength="500"
+            rows="1">
+          </textarea>
+          <button type="submit" class="btn-send" aria-label="Send" [disabled]="!canSend">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </div>
+        <!-- One row: the personal-data note on the left, the counter on the right.
+             Separate rows left an empty band between the box and the disclaimer. -->
+        <div class="input-meta">
+          <span *ngIf="personalDataNote" class="personal-data-note">
+            <i class="bi bi-exclamation-triangle"></i> {{ personalDataNote }}
+          </span>
+          <span class="char-count">{{ charCount }} / 500</span>
+        </div>
+      </form>
+      <p class="ai-disclaimer">Atmic Acharya (AI) can misinterpret some of the source chunks. We recommend that the source chips be reviewed.</p>
+      <!-- The publication opt-out, last of the fine print under the composer.
+           What it means and who to write to are in Help. -->
+      <label class="publish-toggle">
+        <input type="checkbox" [checked]="!allowPublish" (change)="allowPublish = !allowPublish" />
+        <span>Don&rsquo;t use my conversation</span>
+      </label>
+    </div>
+  </section>
+
+  <!-- Right Panel: Help -->
+  <aside class="panel panel-help" [class.panel-hidden]="helpCollapsed">
+    <div class="panel-header">
+      <h3><i class="bi bi-question-circle"></i> Help</h3>
+    </div>
+    <div class="panel-body">
+      <ng-container *ngTemplateOutlet="helpContent"></ng-container>
+    </div>
+  </aside>
+</main>
+
+<!-- ═══ Idle Banner ═══ -->
+<div *ngIf="bannerSeconds !== null" class="idle-banner">
+  <i class="bi bi-exclamation-triangle"></i> Session idle — expires in <strong>{{ bannerSeconds }}s</strong>
+</div>
+
+<!-- ═══ Idle Modal ═══ -->
+<div *ngIf="modalSeconds !== null" class="modal-overlay">
+  <div class="modal-card">
+    <h3>Session Expiring</h3>
+    <p>Your session will expire in <strong>{{ modalSeconds }}</strong> seconds due to inactivity.</p>
+    <div class="modal-actions">
+      <button class="btn-primary" (click)="extendSession()">Extend Session</button>
+      <button class="btn-secondary" (click)="idleLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Understood Confirmation Modal ═══ -->
+<div *ngIf="showUnderstoodModal" class="modal-overlay" (click)="cancelUnderstood()">
+  <div class="modal-card understood-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-x" aria-label="Close" (click)="cancelUnderstood()"><i class="bi bi-x-lg"></i></button>
+    <div class="understood-modal-icon">
+      <i class="bi bi-check2-circle"></i>
+    </div>
+    <h3>Doubts Cleared?</h3>
+    <p>Clicking <strong>Yes</strong> will save this conversation and start a fresh one. Are your questions answered?</p>
+    <div class="modal-actions">
+      <button class="btn-primary" (click)="confirmUnderstood()">
+        <i class="bi bi-check-lg"></i> Yes, I understand
+      </button>
+      <button class="btn-secondary" (click)="cancelUnderstood()">
+        <i class="bi bi-arrow-left"></i> Continue asking
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ End of a Conversation ═══ -->
+<!-- Nothing resets by itself: this is the last moment the conversation exists,
+     so it asks about the download before anything is cleared. -->
+<div *ngIf="archived && !finishedDismissed" class="modal-overlay" (click)="finishedDismissed = true">
+  <div class="modal-card finished-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-x" aria-label="Close" (click)="finishedDismissed = true"><i class="bi bi-x-lg"></i></button>
+    <div class="understood-modal-icon">
+      <i class="bi" [ngClass]="finishedReason === 'understood' ? 'bi-check2-all' : 'bi-hourglass-bottom'"></i>
+    </div>
+    <h3 *ngIf="finishedReason === 'limit'">That is all {{ MAX_TURNS }} questions for this conversation.</h3>
+    <h3 *ngIf="finishedReason === 'understood'">Glad it helped.</h3>
+    <p>Would you like to download it? Nothing is kept once you start again.</p>
+    <div class="modal-actions modal-actions-col">
+      <button class="btn-primary" [disabled]="!canDownload" (click)="downloadAndRestart()">
+        <i class="bi bi-download"></i> Download and start again
+      </button>
+      <button class="btn-secondary" (click)="startNewConversation()">
+        <i class="bi bi-plus-circle"></i> No thanks, start again
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Download: sidebar button, or "Download and start again" ═══ -->
+<div *ngIf="downloadOpen" class="modal-overlay" (click)="closeDownload()">
+  <div class="modal-card download-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-x" aria-label="Close" (click)="closeDownload()"><i class="bi bi-x-lg"></i></button>
+    <h3>Download this conversation</h3>
+    <div class="modal-actions modal-actions-col">
+      <button class="btn-primary" (click)="download('html')"><i class="bi bi-filetype-html"></i> Web page</button>
+      <button class="btn-secondary" (click)="download('txt')"><i class="bi bi-file-text"></i> Text file</button>
+      <button class="btn-secondary" (click)="copyChat()"><i class="bi bi-clipboard"></i> Copy</button>
+      <button class="btn-secondary" (click)="finishDownload()">
+        <ng-container *ngIf="downloadThenReset; else plainClose"><i class="bi bi-plus-circle"></i> Done, start again</ng-container>
+        <ng-template #plainClose>Close</ng-template>
+      </button>
+    </div>
+    <p *ngIf="warning" class="download-note">{{ warning }}</p>
+  </div>
+</div>
+
+<!-- ═══ Logout Feedback Modal ═══ -->
+<div *ngIf="showFeedbackModal" class="modal-overlay" (click)="cancelFeedback()">
+  <div class="modal-card feedback-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-x" aria-label="Close" (click)="cancelFeedback()"><i class="bi bi-x-lg"></i></button>
+    <img [src]="logoutImgUrl" alt="" class="feedback-banner" />
+    <h3><i class="bi bi-chat-heart" style="color: var(--brand-primary-light)"></i> Before you go...</h3>
+    <p>We'd love to hear from you. Everything below is optional.</p>
+
+    <div class="feedback-field">
+      <label for="feedbackAgeGroup">Age group</label>
+      <select id="feedbackAgeGroup" [(ngModel)]="feedbackAgeGroup" name="feedbackAgeGroup" class="feedback-select">
+        <option value="">Prefer not to say</option>
+        <option value="kid">Kid (under 12)</option>
+        <option value="teenager">Teenager (13–19)</option>
+        <option value="youth">Youth (20–35)</option>
+        <option value="middle_age">Middle age (36–55)</option>
+        <option value="old_age">Senior (56+)</option>
+      </select>
+    </div>
+
+    <div class="feedback-field">
+      <label>How was your experience?</label>
+      <div class="feedback-stars">
+        <i *ngFor="let s of [1, 2, 3, 4, 5]"
+           class="bi"
+           [ngClass]="s <= feedbackRating ? 'bi-star-fill' : 'bi-star'"
+           role="button"
+           tabindex="0"
+           [attr.aria-label]="s + ' star' + (s > 1 ? 's' : '')"
+           (click)="setFeedbackRating(s)"
+           (keydown.enter)="setFeedbackRating(s)">
+        </i>
+      </div>
+    </div>
+
+    <div class="feedback-field">
+      <label for="feedbackComment">Feedback</label>
+      <textarea id="feedbackComment"
+                [(ngModel)]="feedbackComment"
+                name="feedbackComment"
+                class="feedback-textarea"
+                maxlength="2000"
+                rows="3"
+                placeholder="Any thoughts you'd like to share?"></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-primary" (click)="submitFeedback()">
+        <i class="bi bi-send-check"></i> Submit
+      </button>
+      <button class="btn-secondary" (click)="closeFeedback()">Leave without feedback</button>
+      <!-- Back: the only way out of this form that does not end the session. -->
+      <button class="btn-secondary" (click)="cancelFeedback()">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Full source passage ═══
+     Shown in-page rather than a new tab: in-app browsers (WhatsApp, Instagram,
+     Gmail) often ignore window.open of a blob URL. -->
+<div *ngIf="viewingChunk" class="modal-overlay" (click)="viewingChunk = null">
+  <div class="modal-card chunk-modal" role="dialog" aria-modal="true"
+       [attr.aria-label]="viewingChunk.source_label || viewingChunk.source_file"
+       (click)="$event.stopPropagation()">
+    <button type="button" class="modal-x" aria-label="Close" (click)="viewingChunk = null"><i class="bi bi-x-lg"></i></button>
+    <h3>{{ viewingChunk.source_label || viewingChunk.source_file }}</h3>
+    <span *ngIf="viewingChunk.themes?.length" class="source-theme">{{ viewingChunk.themes![0] }}</span>
+    <div class="chunk-modal-text">{{ viewingChunk.text }}</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" (click)="viewingChunk = null">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Shared: expert-reviewed conversations, published every 3 months ═══ -->
+<ng-template #publishedList>
+  <ul class="published-links">
+    <li *ngFor="let conv of publishedConversations">
+      <a href="#" class="published-link" [class.disabled]="busy"
+         (click)="viewPublished(conv); $event.preventDefault()">
+        <span class="published-link-title">{{ conv.title }}</span>
+        <span class="published-link-meta">
+          {{ conv.turns.length }} {{ conv.turns.length === 1 ? 'question' : 'questions' }}
+          &middot; {{ conv.published_at }}
+        </span>
+      </a>
+    </li>
+  </ul>
+</ng-template>
+
+<!-- ═══ Shared: help (desktop panel + mobile drawer) ═══ -->
+<!-- This panel also carries the chat-start notice that used to sit above the chat:
+     what not to type, that nothing is kept, that reviewed conversations may be
+     published, and the takedown address. See the "Please don't" section. -->
+<ng-template #helpContent>
+  <div class="help-section">
+    <h4>Asking</h4>
+    <ol>
+      <li><strong>English only.</strong> Tamil or Sanskrit terms Bhagavan used are welcome, written in English letters.</li>
+      <li>Five questions per conversation. Keep <strong>one conversation to one topic</strong>.</li>
+      <li>The first answer may take a little longer.</li>
+    </ol>
+  </div>
+  <div class="help-section">
+    <h4>Reading the answer</h4>
+    <ol>
+      <li><strong>Show sources</strong> opens the passages the answer drew on. Tap one to read it whole.</li>
+      <li>The tag says how well those <strong>passages fit your question</strong>. If it reads <strong>Low</strong>, try asking another way.</li>
+    </ol>
+  </div>
+  <div class="help-section">
+    <h4>Keeping it</h4>
+    <ol>
+      <li>Nothing is saved. No account, no history &mdash; when you leave, this is gone. So <strong>please download before you go</strong>.</li>
+      <li><strong>Published</strong> holds conversations our reviewers have checked. A new set every three months.</li>
+    </ol>
+  </div>
+  <div class="help-section">
+    <h4>Please don&rsquo;t</h4>
+    <ol>
+      <li>Type your name, phone number, email or ID numbers. We never need them.</li>
+      <li>Anonymised conversations may be published after expert review. The
+        <strong>Don&rsquo;t use my conversation</strong> box above the chat keeps yours out.</li>
+      <li>Takedown or questions: <a href="mailto:{{ takedownContact }}">{{ takedownContact }}</a></li>
+      <li>More: <a routerLink="/privacy" target="_blank" rel="noopener">privacy notice</a>.</li>
+    </ol>
+  </div>
+</ng-template>

@@ -1,0 +1,130 @@
+# Events of Bhagavan's life: the names a question uses for an event, and the phrases the books describe it with,
+# one event per line separated by " | " (the first is the canonical name). add_gazetteer_terms.py merges each line
+# into backend/data/gazetteer.json: a question naming the event gets the books' phrases in its BM25 query, and
+# build_keywords.py gives every chunk with any of these phrases the event's keyword, so "What did his farewell note
+# say?" keeps the passages that quote "in search of my Father". Questions are matched after resolve_he
+# ("his" -> "Bhagavan's"). Dates are keywords already (keywords.dates); list a date here only to tie it to the event.
+Bhagavan's birth | Bhagavan was born | Bhagavan born | Ramana was born | Ramana born | Maharshi was born | Maharshi born | Venkataraman was born | born in Tiruchuzhi | December 30 1879 | 30 December 1879 | 30th December 1879
+death experience | experience of death | enacted death
+leaving home | left home | leave home | ran away from home | class on electricity | special class | five rupees
+farewell note | parting note | departure note | note he left | in search of my Father | in quest of his Father | in obedience to his command
+arrival at Tiruvannamalai | arrived at Tiruvannamalai | arrive at Tiruvannamalai | arrived in Tiruvannamalai | reached Tiruvannamalai | reach Tiruvannamalai | came to Tiruvannamalai | September 1 1896 | 1 September 1896 | September 1st 1896
+first disciple | first attendant | Uddandi Nayanar | Uddandi Nayinar
+giving up giri pradakshina | stop doing giri pradakshina | stopped doing giri pradakshina | gave up making giri pradakshina | gave up giri pradakshina
+Mahanirvana | Maha Nirvana | Bhagavan's passing | Bhagavan's death | Bhagavan left the body | meteor | shooting star | April 14 1950 | 14 April 1950
+Somerset Maugham | Maugham | novelist
+Arunachala Mahatmyam | Arunachala Mahatmya | Arunachala Mahatmiyam
+# From the Layer-2 chunks of Self-Realisation, Sri Ramana Leela, Osborne's Path of Self-Knowledge and Letters from
+# Sri Ramanasramam.
+father's death | father died | death of his father | death of Sundaram Iyer | Sundaram Iyer died | Sundaram Ayyar died
+boyhood reading of Periya Puranam | book deeply moved | Periya Puranam | Periyapuranam | sixty-three Nayanars | 63 Nayanars | sixty-three saints
+leaving home | 29 August 1896 | August 29 1896 | 29th August 1896 | crossing the Rubicon
+journey to Tiruvannamalai | way to Tiruvannamalai | Arayaninallur | Araiyaninallur | Kilur | temple drummer | Muthukrishna Bhagavatar | gold earrings | ear-rings | earrings | Mambalapattu | Gokulashtami
+arrival at Tiruvannamalai | on arrival | had his head shaved | head shaved | shaved his head | sacred thread
+Patala Lingam | underground vault | underground cellar | vermin
+Brahmana Swami | Brahmanaswami | Brahmana Swamy | before Bhagavan became known | called before | Swami of Gurumurtam
+Gurumurtam | Gurumurtham | Gurumurtham shrine
+Pavalakkunru | mother found him | Ordainer controls | Christmas vacation of 1898
+Subba Iyer's death | Subbier died | Subbu Iyer passed away | 1 May 1898
+Virupaksha Cave | Virupaksha | Virupakshi cave
+Sivaprakasam Pillai | Sivaprakasam
+Bhagavan's naming | gave him the name | gave Bhagavan the name | named him Ramana | named Bhagavan | the name Ramana Maharshi | name Ramana
+Pachaiamman Koil | Pachaiamman Kovil | Pachiamman Koil | Pachaiamman temple | Pachaiyamman
+Tortoise Rock | Amai Parai | Amaiparai | second death experience | complete experience of death
+mother's settling with Bhagavan | mother came to live | came to live with Bhagavan permanently | mother settled | ashram kitchen | began cooking | started cooking
+Mother's Nirvana | mother's death | death of the mother | at her death | mother's liberation | hand on her heart | Bahula Navami | 19 May 1922 | May 19 1922
+1924 robbery | robbery | robbers | thieves | other leg also | 26 June 1924 | June 26 1924
+first biography | first major biography | earliest major biography
+recorder of Talks | recorded Talks | Munagala Venkataramiah | Venkataramiah | Venkatramiah | Ramanananda Saraswati
+Seshadri Swami | 14 January 1929
+Golden Jubilee | Jubilee | fiftieth anniversary | Jubilee Hall | September 1946 | 1 September 1946
+Matrubhuteswara | Mathrubhuteswara | Mathrubhutheswara | Matrubhutheswara | Matrubhuteswar | Mother's temple | temple over the Mother's samadhi | temple for Mother | 17 March 1949 | March 1949
+sri chakra | Sri Chakra Meru | Meru | 1 January 1949
+New Hall | new darsan hall | new darshan hall | 1 June 1949 | 1st June 1949
+Old Hall | old darsan hall | old darshan hall | tiled-roof darsan Hall
+Sundara Mandiram | birth house | house at Tiruchuzhi | house at Tiruchuli | 13 September 1944
+Jayanti | first celebration of his birthday | birthday celebration | Punarvasu
+Lakshmi the cow | cow Lakshmi | declare liberated | declared liberated | 18 June 1948
+Bhagavan's illness | tumour | tumor | sarcoma | malignant | 9 February 1949 | 27 March 1949 | 3 April 1949 | 19 December 1949
+Mahanirvana | where can I go | I am not going away | going away
+Cartier-Bresson | Cartier-Brassen | Cartier Bresson | French photographer | photographed Ramana | photographed Bhagavan
+Ganapati Muni | 25 July 1936
+# Family: a question asking about "his brother" (resolve_he: "Bhagavan's brother") keeps the passages that call
+# Nagaswami / Nagasundaram his brother; their names stay their own keywords (and "his elder brother" is
+# Nagaswami's: utils/scripts/named_entities.txt). His ancestors: the family curse, a renunciate in every generation.
+Bhagavan's brothers | Bhagavan's brother | elder brother | younger brother | his elder brother | his younger brother | elder brother Nagaswami | younger brother Nagasundaram | brother Nagaswami | brother Nagasundaram | brothers Nagaswami | Nagaswami and Nagasundaram
+Bhagavan's ancestors | Bhagavan's ancestor | ancestors | forefathers | family curse | family trait | in every generation | Bhagavan's grandfather | great-grandfather | Bhagavan's great-grandfather | Bhagavan's forefathers
+# Years of his life (1879-1950): each a keyword of its own, tied to no event, so "What happened in 1949?" keeps every passage naming the
+# year (an event line holding a year would tag that event onto every passage of the year).
+1879
+1880
+1881
+1882
+1883
+1884
+1885
+1886
+1887
+1888
+1889
+1890
+1891
+1892
+1893
+1894
+1895
+1896
+1897
+1898
+1899
+1900
+1901
+1902
+1903
+1904
+1905
+1906
+1907
+1908
+1909
+1910
+1911
+1912
+1913
+1914
+1915
+1916
+1917
+1918
+1919
+1920
+1921
+1922
+1923
+1924
+1925
+1926
+1927
+1928
+1929
+1930
+1931
+1932
+1933
+1934
+1935
+1936
+1937
+1938
+1939
+1940
+1941
+1942
+1943
+1944
+1945
+1946
+1947
+1948
+1949
+1950

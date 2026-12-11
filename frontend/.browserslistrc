@@ -1,0 +1,11 @@
+# Floor = iOS/Safari 15.4: first version with Array.prototype.at (used by marked),
+# crypto.randomUUID and 100dvh. Older targets would need runtime polyfills.
+# Without this file Angular targets only the last 2 iOS majors and ships
+# class static blocks, a SyntaxError (blank page) on iOS < 16.4.
+iOS >= 15.4
+Safari >= 15.4
+Chrome >= 92
+Edge >= 92
+Firefox >= 90
+ChromeAndroid >= 92
+Samsung >= 16

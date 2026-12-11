@@ -1,0 +1,80 @@
+<div class="notice-page">
+  <article class="notice-card">
+    <a routerLink="/login" class="notice-back"><i class="bi bi-arrow-left"></i> Back</a>
+
+    <h1>Privacy notice</h1>
+    <p class="notice-date">In effect from {{ noticeDate }}</p>
+
+    <h2>1. No accounts</h2>
+    <p>
+      There is nothing to sign up for. We do not ask for, and do not store, your name, email
+      address or phone number. Two visits by the same person cannot be told apart, there is
+      no “remember me”, and there is no profile.
+      The one optional question we do ask is on the feedback form when you leave, where you
+      may pick a broad age group — see point 2.
+    </p>
+
+    <h2>2. What is logged, and for how long</h2>
+    <p>Only what is needed to keep the site working and safe:</p>
+    <ul>
+      <li>
+        <strong>Web server logs</strong> — date and time, the page or API path, the response
+        status and size, and your IP address with its last part removed (for example
+        <code>203.0.113.0</code>, not <code>203.0.113.47</code>). The full address is used in
+        memory to apply rate limits and block abuse; it is not written down. If a request
+        is refused as automated traffic, we also record what software sent it, so that
+        software can be blocked in future.
+      </li>
+      <li>
+        <strong>Your questions and the answers given</strong> — stored so answers can be
+        reviewed and improved. When your session ends, the session and visitor identifiers are
+        erased from them, so what is left cannot be traced back to a visit, an IP address or
+        another conversation. To write each answer, your question, the earlier questions and
+        answers in the conversation, and the passages found for it are sent to Anthropic's
+        Claude AI service; nothing that identifies you or your session is sent with them.
+      </li>
+      <li>
+        <strong>Technical measurements</strong> — how long each stage of an answer took, which
+        passages were retrieved, and model errors.
+      </li>
+      <li>
+        <strong>Exit feedback, if you give any</strong> — a broad age group, a star rating and a
+        comment. Every part is optional, and the saved answer has no session or visitor
+        identifier on it, so it cannot be connected to you, to your conversation or to anything
+        else you did. We ask for the age group only to see which age groups the app is working
+        for. Please don't type personal details into the comment box.
+      </li>
+    </ul>
+    <p>
+      Logs and technical measurements are kept for <strong>180 days</strong> and then deleted,
+      as CERT-In requires. Access to them is limited to the people who run the site.
+    </p>
+    <p>
+      <strong>Cookies:</strong> this site sets none of its own, and nothing is stored for
+      advertising or analytics. Your session token lives in your browser's session storage and
+      disappears with the tab. The “verify you are human” check (Cloudflare Turnstile) may set
+      its own strictly necessary cookie.
+    </p>
+
+    <h2>3. How publication works</h2>
+    <p>
+      A list of conversations reviewed by subject-matter experts is published every three
+      months. A conversation is published only after a reviewer has confirmed two things:
+      that the content is accurate, and that it contains no identifying or sensitive personal
+      story. Anything identifying is paraphrased or removed first.
+    </p>
+    <p>
+      You can turn this off for your own session with the
+      <strong>“Don't use my conversation”</strong> switch in the chat, and you can download any
+      conversation as a web page or a text file while you are still in the session.
+      To ask for something already published to be taken down, write to
+      <a href="mailto:{{ contact }}">{{ contact }}</a>.
+    </p>
+
+    <h2>4. Contact</h2>
+    <p>
+      Questions about this notice, or about anything on this page:
+      <a href="mailto:{{ contact }}">{{ contact }}</a>.
+    </p>
+  </article>
+</div>

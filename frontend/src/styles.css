@@ -1,0 +1,190 @@
+/* ═══════════════════════════════════════════════════════════════
+   SriRamana Chat — Global Stylesheet (Angular)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ─────────────────────────────────────── */
+:root {
+  --brand-primary: #8a3f08;
+  --brand-primary-light: #e67d1f;
+  --brand-primary-bg: #fdf1e0;
+  --brand-accent: #e67d1f;
+  --brand-accent-light: #f7e9d5;
+  --bg-body: #fbf5ea;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #fdf8f0;
+  --bg-code: #1a1e2e;
+  --ink: #361500;
+  --ink-light: #5a3a20;
+  --ink-muted: #7a6a5a;
+  --ink-white: #ffffff;
+  --border: #e0cdb0;
+  --border-light: #eadcc4;
+  --border-focus: var(--brand-primary-light);
+  --green: #0d7a3a;
+  --green-bg: #e6f7ec;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --purple: #7c3aed;
+  --teal: #0d9488;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --header-height: 56px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 16px;
+}
+
+/* ── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  /* One font for the whole app. Verdana ships with every desktop OS and Android/iOS
+     fall back to the generics after it, so nothing is fetched over the network. */
+  font-family: Verdana, Geneva, 'DejaVu Sans', sans-serif;
+  color: var(--ink);
+  background: var(--bg-body);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  /* A long unbroken token anywhere (URL, citation, etc.) must wrap instead of
+     forcing horizontal scroll — most visible on narrow phone viewports. */
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--brand-primary);
+  text-decoration: none;
+}
+@media (hover: hover) { a:hover {
+  text-decoration: underline;
+} }
+
+/* ── Utility ───────────────────────────────────────────────────── */
+.spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Modals ────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 28px 32px;
+  max-width: 400px;
+  width: 90%;
+  /* vh first: dvh is Chrome 108+/Firefox 101+, and the browserslist floor is
+     Chrome 92, where an unguarded dvh declaration is dropped and the card would
+     have no max-height at all on a short screen. */
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+  position: relative;
+}
+/* Every popup can be dismissed from the corner (and by tapping outside). */
+.modal-x {
+  position: absolute; top: 8px; right: 8px;
+  width: 40px; height: 40px; border: none; border-radius: 50%;
+  background: none; color: var(--ink-muted); font-size: 1.1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-x:hover { background: var(--bg-surface-alt); color: var(--ink); }
+
+.modal-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.modal-card p {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.modal-actions-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.btn-primary {
+  padding: 9px 22px;
+  background: var(--brand-primary-light);
+  color: var(--ink-white);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+@media (hover: hover) { .btn-primary:hover { background: var(--brand-primary); } }
+
+.btn-secondary {
+  padding: 9px 22px;
+  background: var(--bg-surface-alt);
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+@media (hover: hover) { .btn-secondary:hover { background: var(--border-light); } }
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+@media (hover: hover) { ::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); } }
+
+/* ── Full source passage pop-up (chat page) ────────────────────── */
+.chunk-modal { max-width: 640px; text-align: left; }
+.chunk-modal .source-theme { font-size: 0.72rem; background: #f0fdf4; color: #15803d; padding: 1px 8px; border-radius: 10px; }
+.chunk-modal-text {
+  margin: 14px 0 20px; white-space: pre-wrap; overflow-wrap: break-word;
+  font-size: 0.95rem; line-height: 1.75; color: var(--ink);
+}
+
+/* Firefox ignores ::-webkit-scrollbar; give it the same thin warm scrollbar.
+   Scoped so Chrome/Edge/Safari keep the webkit styling above. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+}

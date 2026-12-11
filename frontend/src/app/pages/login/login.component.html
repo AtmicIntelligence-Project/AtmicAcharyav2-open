@@ -1,0 +1,52 @@
+<div class="login-page">
+
+  <!-- Redirecting overlay — shown for 2s after entry -->
+  <div class="redirecting-overlay" *ngIf="redirecting">
+    <div class="redirecting-box">
+      <div class="redirecting-spinner"></div>
+      <p class="redirecting-text">Loading your session…</p>
+    </div>
+  </div>
+
+  <div class="wrapper" *ngIf="!redirecting">
+    <!-- Photo Panel -->
+    <div class="photo-panel">
+      <img [src]="photo.src" alt="Sri Ramana Maharshi"
+           [class.fit-width]="photo.fit === 'width'"
+           [class.fit-height]="photo.fit === 'height'" />
+      <div class="photo-overlay"></div>
+    </div>
+
+    <!-- Entry Panel -->
+    <div class="form-panel">
+
+      <!-- Om Namo Bhagavate Sri Ramanaya emblem — above the heading -->
+      <div class="form-emblem">
+        <img src="assets/om-namo-bhagavate-sri-ramanaya.gif"
+             alt="Om Namo Bhagavate Sri Ramanaya" />
+      </div>
+
+      <h2>Welcome</h2>
+
+      <ul class="entry-points">
+        <li><i class="bi bi-person-slash"></i> We never ask for your name, email or phone.</li>
+        <li><i class="bi bi-arrow-repeat"></i> Your session ends when you leave. Nothing follows you back.</li>
+        <li><i class="bi bi-download"></i> Download a conversation before you go.</li>
+      </ul>
+
+      <!-- Bot check (Cloudflare Turnstile): invisible unless Cloudflare asks for a click -->
+      <div #turnstileBox class="turnstile-box"></div>
+
+      <div *ngIf="error" class="login-error">{{ error }}</div>
+
+      <button type="button" class="btn-login" [disabled]="loading" (click)="onEnter()">
+        <span *ngIf="!loading">ENTER</span>
+        <span *ngIf="loading">Loading...</span>
+      </button>
+
+      <p class="signup-row">
+        <a routerLink="/privacy" class="link-style">What we log, and what we publish</a>
+      </p>
+    </div>
+  </div>
+</div>

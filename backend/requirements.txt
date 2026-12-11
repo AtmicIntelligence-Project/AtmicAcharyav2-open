@@ -1,0 +1,22 @@
+fastapi==0.136.3
+uvicorn[standard]==0.34.0
+pydantic-settings==2.7.1
+pydantic                         # imported directly (BaseModel/Field); no [email] extra: no email is collected
+aiosqlite==0.20.0
+PyJWT==2.13.0
+python-multipart==0.0.29
+
+# ML / Inference
+torch==2.12.1
+transformers==5.24.1   # EmbeddingNandi needs >= 5.20
+accelerate==1.14.0
+sentence-transformers==6.3.0   # EmbeddingNandi needs >= 6.1
+qdrant-client==1.18.0
+huggingface-hub==1.33.0
+rank-bm25>=0.2.2
+httpx>=0.27.0
+anthropic>=2.8.0                  # llm_provider = claude (Python >= 3.10)
+symspellpy==6.9.0
+
+# misc
+numpy==2.4.6

@@ -1,0 +1,7 @@
+[Unit]
+Description=Atmic Acharya - SQLite online backup
+
+[Service]
+Type=oneshot
+User=aiuser
+ExecStart=/bin/sh -c 'sqlite3 /home/aiuser/db/srm_app.db ".backup /home/aiuser/db/backup/srm_app.$(date +%%F).db" && find /home/aiuser/db/backup -name "srm_app.*.db" -mtime +14 -delete'

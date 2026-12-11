@@ -1,0 +1,104 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+.venv/
+*.egg-info/
+
+# Python virtual environments
+env/
+test/lib/
+*.dylib
+
+# Database
+*.db
+*.sqlite3
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+dist/
+
+# Model cache
+*.pt
+*.bin
+*.safetensors
+
+# Logs
+*.log
+*.db-shm
+*.db-wal
+
+# qdrant (runtime copy — populated from data/qdrant_storage/ before first start)
+backend/qdrant_storage/
+*.lock
+
+# Large data files — source-of-truth data/, no longer git-tracked.
+# Obtain separately (backup/artifact/shared drive) or regenerate via
+# backend/scripts/build_citation_embeddings.py before first run.
+data/qdrant_storage/
+data/*.jsonl
+data/citation/
+backend/data_cache/
+cutoff/
+
+# Large documentation binaries — reference material, not source docs.
+docs/*.pdf
+docs/*.docx
+docs/*.doc
+docs/*.pptx
+
+# creds
+notes.txt
+
+# Production retrieval pools (~350 MB, embeddings included) — copy from upgrades/Production/
+backend/data/*.jsonl
+
+# Runtime data files (obtain separately, like the jsonl pools)
+backend/data/gazetteer.json
+backend/data/layer1_label_map.json
+backend/data/ocr_fixes.json
+backend/data/glossary_needs_review.txt
+final_images/
+
+# Server
+server/
+
+# batch.py evaluation runs: input docx, batch.jsonl, batch_eval.db
+/batch/
+
+# Retrieval test sets and results: they hold real visitors' questions (srm_app.db) and user ids - keep off GitHub
+backend/batch/
+# Data backups made by the corpus scripts (*.pre_<step>)
+backend/data/*.pre_*
+backend/data_cache/*.pre_*
+# TF-IDF topic experiment (not used at runtime)
+backend/data/tfidf_topics.json
+/tfidf/
+
+# ── Open-source hygiene: nothing from the Ashram corpus (Layer 1 quotes, Layer 2 passages) is published ──
+# Files that hold passage text, quotes or answers taken from the books. Run utils/scripts/check_no_corpus.py before a push.
+docs/layer1_*.tsv
+backend/data/factual_summaries.json
+backend/data/layer1_label_map.json
+backend/data/ocr_fixes.json
+backend/data/topic_map.json
+backend/data/chunk_people.json
+utils/tests/r4_r12_facts.jsonl
+utils/tests/fixtures/dpo_first_prompt.json
+utils/tests/test_local_corpus_cases.py
+utils/scripts/add_ashram_today.py

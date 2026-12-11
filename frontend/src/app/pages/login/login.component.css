@@ -1,0 +1,245 @@
+/* ── Login page ────────────────────────────────────────────── */
+
+.login-page {
+  background: #f5f0e8;
+  /* 100dvh tracks the real visible area as Safari's toolbar shows/hides on
+     iPhone/iPad; 100vh stays as the fallback for browsers without dvh. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  color: #1a1a1a;
+  /* viewport-fit=cover lets this page draw under the iPhone notch/home
+     indicator (portrait) or side notches (landscape) — pad it back out. */
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+           env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.wrapper {
+  /* Full-bleed split: the photo fills the whole left half of the window and the
+     form the right, rather than both sitting inside a centred 900px card. */
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Photo Panel ───────────────────────────────────────────── */
+
+.photo-panel {
+  flex: 1 1 50%;
+  position: relative;
+  overflow: hidden;
+  /* Shows around a photo whose shape does not match the panel. */
+  background: #e8e0d2;
+}
+
+.photo-panel img {
+  /* Positioned, not in flow. .wrapper has only a min-height, so its height is
+     indefinite and a percentage height here resolves to auto: a tall portrait
+     (login2 is 1120x1600) then rendered at its full intrinsic height, grew the
+     panel past the viewport, stretched .form-panel to match, and the centred
+     form content was pushed hundreds of pixels down. Out of flow, the image
+     fills the panel and can never size it. */
+  /* Centred in the panel; which dimension it is sized by comes from the class the
+     component puts on it (PHOTO_OPTIONS), because the photos are different shapes
+     and no single rule suits them all. Whatever overflows is trimmed evenly,
+     because the image is centred on both axes. */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+}
+
+/* Spans the panel's width; height follows the photo. */
+.photo-panel img.fit-width { width: 100%; height: auto; }
+/* Fills the panel's height; width follows the photo. */
+.photo-panel img.fit-height { height: 100%; width: auto; }
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(245,240,232,0) 60%, rgba(245,240,232,0.55) 100%);
+}
+
+/* ── Form Panel ────────────────────────────────────────────── */
+
+.form-panel {
+  flex: 1 1 50%;
+  background: #f5f0e8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Keep the reading column comfortable even when the right half is very wide. */
+  padding: 52px clamp(28px, 6vw, 96px);
+}
+
+.form-panel > * { width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* ── Om Namo Bhagavate emblem ──────────────────────────────── */
+
+.form-emblem {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.form-emblem img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  /* The GIF is black on white — mix-blend-mode:multiply makes the white
+     transparent so it blends naturally with the warm #f5f0e8 background. */
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+}
+
+/* ── Headings ──────────────────────────────────────────────── */
+
+.form-panel h2 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  /* Carries the gap the removed subtitle used to provide (6px + its 28px). */
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+/* ── Form elements ─────────────────────────────────────────── */
+
+
+
+
+
+.login-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+
+
+
+.link-style {
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 500;
+  border-bottom: 1px solid #aaa;
+  transition: border-color 0.2s;
+}
+
+@media (hover: hover) { .link-style:hover {
+  border-color: #1a1a1a;
+  color: #1a1a1a;
+} }
+
+/* ── Button ────────────────────────────────────────────────── */
+
+.btn-login {
+  background: #1a1a1a;
+  color: #f5f0e8;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  width: 100%;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+@media (hover: hover) { .btn-login:hover {
+  background: #3a3228;
+  transform: translateY(-2px);
+} }
+
+.btn-login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.signup-row {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.83rem;
+  color: #555;
+}
+
+/* ── Privacy notice (DPDP) ──────────────────────────────────── */
+
+.turnstile-box { display: flex; justify-content: center; }
+.turnstile-box:not(:empty) { margin-bottom: 12px; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .photo-panel { display: none; }
+  .form-panel { flex: 1 1 100%; padding: 40px 28px; }
+  .form-emblem img { width: 64px; height: 64px; }
+}
+
+/* Touch devices only (phone/tablet) — iOS Safari auto-zooms the page when a
+   focused input's computed font-size is under 16px. Desktop mouse users
+   never focus via touch, so this doesn't affect the desktop design. */
+
+/* ── Redirecting overlay ───────────────────────────────────── */
+
+.redirecting-overlay {
+  position: fixed;
+  inset: 0;
+  background: #f5f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.redirecting-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.redirecting-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid #d6cfc3;
+  border-top-color: #1a1a1a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.redirecting-text {
+  font-size: 1.2rem;
+  color: #555;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+.wrapper.single { width: 460px; min-height: 0; }
+
+
+/* One-click entry: the three plain-language points above the ENTER button. */
+.entry-points {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+.entry-points li { margin-bottom: 8px; }
+.entry-points i { margin-right: 8px; color: #1a4fa0; }

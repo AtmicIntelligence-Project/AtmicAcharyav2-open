@@ -1,0 +1,183 @@
+<style>
+#erd { padding: 0.5rem 0; }
+#erd-note { max-width: 70ch; margin: 0 0 1rem; font: 14px/1.6 "Anthropic Sans", sans-serif; }
+#erd-note code { font-size: 0.9em; }
+#erd svg.erDiagram .divider path { stroke-opacity: 0.5; }
+#erd svg.erDiagram .row-rect-odd path,
+#erd svg.erDiagram .row-rect-odd rect,
+#erd svg.erDiagram .row-rect-even path,
+#erd svg.erDiagram .row-rect-even rect { stroke: none !important; }
+</style>
+<p id="erd-note">
+  <strong>Atmic Acharya database.</strong> No accounts: <code>USERS</code> holds a random per-visit id
+  and nothing else, and the dashed links are cut by <code>unlink_session()</code> when the visit ends, so
+  a stored conversation carries no link to the visit, to an IP or to another conversation. Gone with the
+  accounts: <code>LOGIN_FAILURES</code>, <code>PASSWORD_RESETS</code> and <code>SAVED_CHATS</code>.
+  Technical rows are deleted after 180 days. Field by field, with purpose and retention:
+  <code>docs/privacy.md</code>.
+</p>
+<div id="erd"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+  },
+});
+const { svg } = await mermaid.render('erd-svg', `erDiagram
+  USERS ||..o{ CONVERSATIONS : "writes (link cleared at session end)"
+  USERS ||--o{ PIPELINE_TIMINGS : runs
+  USERS ||--o{ SYSTEM_EVENTS : triggers
+  USERS ||--o{ RETRIEVALS : retrieves
+  USERS ||--o{ FEEDBACK : gives
+  USERS ||--o{ USER_SESSIONS : opens
+
+  USER_SESSIONS ||..o{ CONVERSATIONS : "contains (link cleared at session end)"
+  USER_SESSIONS ||..o| CACHED_CONVERSATIONS : "cached once understood (link cleared at session end)"
+
+  CONVERSATIONS |o..o{ PIPELINE_TIMINGS : correlates_via_session_and_turn
+  CONVERSATIONS |o..o{ SYSTEM_EVENTS : correlates_via_session_and_turn
+  CONVERSATIONS |o..o{ RETRIEVALS : correlates_via_session_and_turn
+  CONVERSATIONS |o..o{ FEEDBACK : correlates_via_session_and_turn
+
+  USERS {
+    text user_id PK "random per visit, no account, never reused"
+    text created_at "and nothing else at all"
+  }
+  USER_SESSIONS {
+    text session_id PK
+    text user_id FK
+    text created_at "session start, server UTC"
+    text logout_token_hash "unique, SHA-256; null until logout"
+    text logout_timestamp "server UTC; null = still active"
+    text logout_source "explicit/client_idle/server_idle"
+  }
+  CONVERSATIONS {
+    text msg_id PK
+    text session_id FK "idx, NULL once the visit ends"
+    text user_id FK "NULL once the visit ends"
+    integer turn
+    text query
+    text query_normalised "idx, cache key"
+    text answer
+    real confidence
+    text emotion
+    text topic "nullable"
+    integer is_cached "0/1"
+    integer understood "0/1"
+    integer allow_publish "0 = Dont use my conversation: never cached, never reviewed"
+    text timestamp
+  }
+  PIPELINE_TIMINGS {
+    text log_id PK
+    text session_id "idx"
+    text user_id FK
+    integer turn
+    text stage "embed/retrieve/generate/.."
+    text outcome "pass/error/gate_fail/.."
+    integer duration_ms
+    text payload_json
+    text timestamp
+  }
+  SYSTEM_EVENTS {
+    text log_id PK
+    text session_id "idx"
+    text user_id FK
+    integer turn
+    text event_type "= stage of the event"
+    text severity "info/warn/error/critical"
+    text component "embedding/retrieval/slm/.."
+    text message "= outcome string"
+    text metadata "json payload"
+    text timestamp
+  }
+  RETRIEVALS {
+    text id PK
+    text session_id "idx"
+    text user_id FK
+    integer turn
+    integer layer "1 or 2"
+    integer rank "final chunk order within layer"
+    text chunk_id
+    text collection
+    text type "step2/step3/ledger origin"
+    text corpus "bhagavan/anchor_biased/anchor_blind/ledger"
+    real rrf_score
+    real step2_score
+    real quoter_score "L1 AtmicQuoter"
+    real embedding_score "L1 AtmicEmbedding"
+    real query_passage_score "L2"
+    real passage_passage_score "L2 vs L1 anchor"
+    real rerank_score
+    integer is_anchor "0/1 L1 C1"
+    integer display_flag "0/1 L1 display, max 2"
+    integer next_step_flag "0/1 L1 next step, max 1"
+    integer bhagavan_flag "0/1 L2"
+    integer multi_turn_flag "0/1 L2"
+    text timestamp
+  }
+  FEEDBACK {
+    text id PK
+    text session_id "idx"
+    text user_id FK
+    integer turn
+    text rating "up/down, always up today"
+    real confidence
+    text emotion
+    integer use_for_finetuning "0/1"
+    text timestamp
+  }
+  LOGOUT_FEEDBACK {
+    text id PK "anonymous: no user or session link at all"
+    text age_group "kid/teenager/youth/middle_age/old_age; nothing on the row to attach it to"
+    integer rating "1-5"
+    text comment
+    text timestamp
+  }
+  CACHED_CONVERSATIONS {
+    text id PK
+    text session_id "unique, NULL once the visit ends"
+    text user_id "NULL once the visit ends"
+    integer n_turns
+    text turns_json "query, answer, confidence, embedding per turn"
+    text created_at "also the training dataset"
+    text status "pending/approved/rejected: only approved is served"
+    text reviewed_by "expert sign-off: accurate AND nothing identifying"
+    text reviewed_at
+    text published_at "stamped by publish_review.py"
+  }
+`);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg.erDiagram .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+document.querySelectorAll('#erd svg.erDiagram .row-rect-odd path, #erd svg.erDiagram .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>

@@ -1,0 +1,19 @@
+{
+  "name": "atmic-intelligence",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sri Ramana Maharshi RAG Chat \u2014 Backend (FastAPI) + Frontend (Angular 18)",
+  "scripts": {
+    "setup:be": "cd backend && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt",
+    "setup:fe": "cd frontend && npm install",
+    "setup": "npm run setup:be && npm run setup:fe",
+    "start:be": "cd backend && ./venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 8000",
+    "start:fe": "cd frontend && npx ng serve --port 3000 --proxy-config proxy.conf.json",
+    "dev": "npx concurrently -n BE,FE -c blue,green \"npm run start:be\" \"npm run start:fe\"",
+    "build:fe": "cd frontend && npx ng build --configuration production"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "license": "Apache-2.0"
+}
